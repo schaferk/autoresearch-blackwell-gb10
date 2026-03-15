@@ -1,0 +1,13 @@
+{
+  "id": "exp_090",
+  "description": "softcap=12 (tighter logit cap, was 15)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Tighter softcap prevents logit saturation and improves calibration",
+  "config_changes": {"softcap": "12 (was 15)"},
+  "commit": "eaf8541",
+  "results": {"val_bpb": 1.136886, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1304, "num_params_M": 23.2, "mfu_percent": 15.96},
+  "decision": "keep",
+  "decision_reasoning": "New best! 1.136886 vs 1.137392. Tighter softcap improves convergence. Try softcap=10.",
+  "agent_notes": "Softcap trend: 30>15>12. Tighter is better. Try 10.",
+  "error": null
+}

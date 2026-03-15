@@ -1,0 +1,13 @@
+{
+  "id": "exp_088",
+  "description": "EMBEDDING_LR=1.7 (confirming 1.5 optimal with WD=0.1)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Check if 1.7 is better with WD=0.1",
+  "config_changes": {"EMBEDDING_LR": "1.7 (was 1.5)"},
+  "commit": "be5d6d2",
+  "results": {"val_bpb": 1.138004, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1303, "num_params_M": 23.2, "mfu_percent": 15.95},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.138004 vs 1.137392). Both 1.3 and 1.7 are worse than 1.5. EMBEDDING_LR=1.5 confirmed robust across WD changes.",
+  "agent_notes": "Moving on. Try FINAL_LR_FRAC fine-tuning.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": "exp_144",
+  "description": "QKV-Norm: add V normalization alongside existing QK-Norm",
+  "timestamp": "2026-03-14",
+  "hypothesis": "Normalizing V makes attention output scale-invariant, preventing representation collapse",
+  "config_changes": {"V-Norm": "norm(v) applied after VE mixing (alongside existing QK-Norm)"},
+  "commit": "df8d758",
+  "results": {"val_bpb": 1.153117, "peak_vram_mb": 6402.5, "memory_gb": 6.3, "num_steps": 1278, "num_params_M": 23.2, "mfu_percent": 15.64},
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.153117 vs 1.134565). V-Norm destroys attention mechanism - forces unit variance on value vectors, eliminating scale information needed for the VE gate.",
+  "agent_notes": "V-Norm is harmful. QK-Norm alone is the right pattern. Try per-sublayer output scaling or x0 init tweak.",
+  "error": null
+}

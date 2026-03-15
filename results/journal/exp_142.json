@@ -1,0 +1,13 @@
+{
+  "id": "exp_142",
+  "description": "GQA n_kv_head=1 (MQA: 3 query heads, 1 KV head)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "MQA reduces KV params, potentially freeing capacity for wider layers or more steps",
+  "config_changes": {"n_kv_head": "1 (was 3=num_heads, MQA)"},
+  "commit": "6f2c81a",
+  "results": {"val_bpb": 1.220716, "peak_vram_mb": 11693.3, "memory_gb": 11.4, "num_steps": 603, "num_params_M": 18.2, "mfu_percent": 7.03},
+  "decision": "discard",
+  "decision_reasoning": "Catastrophically worse (1.220716). VRAM 2x higher with fewer params - GQA not using efficient kernel on GB10/sm_121. Falls back to slow expansion. Revert to n_kv_head=num_heads.",
+  "agent_notes": "GQA/MQA is broken on this hardware config. n_kv_head must equal num_heads. Avoid GQA experiments.",
+  "error": null
+}

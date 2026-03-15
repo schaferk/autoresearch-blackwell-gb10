@@ -1,0 +1,13 @@
+{
+  "id": "exp_123",
+  "description": "WARMDOWN_RATIO=0.75 re-test with x1 highway arch",
+  "timestamp": "2026-03-14",
+  "hypothesis": "With x1 architecture, longer annealing (0.75) might be better than 0.7",
+  "config_changes": {"WARMDOWN_RATIO": "0.75 (was 0.7)"},
+  "commit": "2fb7ece",
+  "results": {"val_bpb": 1.135556, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1299, "num_params_M": 23.2, "mfu_percent": 15.91},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.135556 vs 1.135303). WARMDOWN_RATIO=0.7 remains optimal even with x1 architecture.",
+  "agent_notes": "x1 arch doesn't change optimal schedule. Try per-channel x1 scaling (x1_scales shape (2, n_embd)) instead of scalar.",
+  "error": null
+}

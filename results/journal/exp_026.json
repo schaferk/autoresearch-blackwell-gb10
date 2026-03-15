@@ -1,0 +1,13 @@
+{
+  "id": 26,
+  "description": "DEPTH=4, ASPECT_RATIO=96 (dim=384 same, fewer layers, 1594 steps)",
+  "timestamp": "2026-03-13T01:10:00+00:00",
+  "hypothesis": "Fewer layers at same dim gives more steps; continuing the depth reduction trend",
+  "config_changes": [{"param": "DEPTH", "old": "6", "new": "4"}, {"param": "ASPECT_RATIO", "old": "64", "new": "96"}],
+  "commit": "c148fe5",
+  "results": {"val_bpb": 1.144633, "memory_gb": 4.9, "mfu_percent": 15.33, "num_steps": 1594, "num_params_M": 19.7},
+  "decision": "keep",
+  "decision_reasoning": "NEW BEST: 1.144633 < 1.145167. More steps (1594 vs 1146) wins even with only 4 layers!",
+  "agent_notes": ["Trend: fewer layers + more steps continues to win", "Try DEPTH=3 at dim=384 to see if it continues", "19.7M params, 1594 steps, 4.9GB VRAM"],
+  "error": null
+}

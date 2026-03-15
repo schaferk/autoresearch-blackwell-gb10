@@ -1,0 +1,110 @@
+commit	val_bpb	memory_gb	status	description
+0d0ae7b	1.463472	43.9	keep	baseline: depth=8 dim=512 50M params 93 steps GB10 Blackwell
+68947e0	1.239976	43.8	keep	TOTAL_BATCH=2^18 batch=128 grad_accum=1: 169 steps
+498c438	1.185598	22.1	keep	TOTAL_BATCH=2^17 batch=64 grad_accum=1: 329 steps
+8c000a9	1.164009	11.3	keep	TOTAL_BATCH=2^16 batch=32 grad_accum=1: 628 steps
+d324222	1.167819	5.9	discard	TOTAL_BATCH=2^15 batch=16: 1175 steps - too noisy
+fc525fc	0.000000	0.0	crash	depth=12 dim=768: Triton PTX sm_121a unsupported
+8cef7d6	0.000000	0.0	crash	dim=640 n_head=5: same Triton PTX sm_121a issue
+47086c0	1.249277	24.3	discard	depth=12 with system ptxas: 251 steps - too few
+a992ba4	1.208302	17.1	discard	depth=10 dim=640: 354 steps - too few vs depth=8
+23fe900	1.170112	11.3	discard	WARMDOWN_RATIO=0.25: slightly worse than 0.5
+5148643	1.168377	11.3	discard	MATRIX_LR=0.06: slightly worse than 0.04
+3cafe91	1.161553	11.3	keep	WARMDOWN_RATIO=0.7: new best! longer annealing helps
+eef5cdb	1.162650	11.3	discard	WARMDOWN_RATIO=0.9: slightly worse than 0.7
+f3cbb85	1.161735	11.3	discard	Muon momentum ramp 300->150 steps: negligible change
+775b973	1.161098	11.3	keep	EMBEDDING_LR=1.0: marginal improvement over 0.6
+c587216	1.160296	11.3	keep	WINDOW_PATTERN=SSLL: 4 full-context layers
+25bbdd2	1.160160	11.3	keep	WINDOW_PATTERN=SLLL: 6 full-context layers best window
+081640a	1.160897	11.3	discard	WINDOW_PATTERN=LLLL: slightly worse than SLLL
+7e599e8	1.173444	11.3	crash	UNEMBEDDING_LR=0.008 doubled: training crashed
+f543d33	1.162548	11.0	discard	SwiGLU activation (8/3x hidden, parameter parity with relu^2)
+2c6471a	1.177779	11.3	discard	HEAD_DIM=64 (8 heads for dim=512, more attention diversity)
+cca83ac	1.160843	11.3	discard	WEIGHT_DECAY=0.1 (half current 0.2)
+d2a5c6d	1.168110	10.3	discard	parallel attn+MLP (GPT-J style, single norm per layer)
+4ad9716	1.159502	10.1	keep	DEPTH=7: one fewer layer gives 702 steps vs 628, new best
+9051f2c	1.145167	6.8	keep	DEPTH=6: dim=384 26.3M params 1146 steps - massive improvement
+c28d3be	1.148410	5.9	discard	DEPTH=5: more steps (1317) but worse than depth=6 (1.148 vs 1.145)
+c148fe5	1.144633	4.9	keep	DEPTH=4 dim=384 ASPECT=96: 1594 steps, new best
+412ff65	1.147956	4.0	discard	DEPTH=3 dim=384: 1952 steps but worse than depth=4
+a226c96	1.151729	2.5	discard	batch=16 total=2^15 depth=4: 3034 steps but worse
+0c4fcd0	1.144418	4.9	keep	WINDOW_PATTERN=LLLL depth=4: all full-context, new best
+d507c7a	1.145015	4.9	discard	WARMDOWN_RATIO=0.8 depth=4: worse than 0.7
+21d4243	1.143959	6.4	keep	MLP expansion 8x for depth=4: 1244 steps, new best
+11b5c7e	1.154794	8.0	discard	MLP expansion 12x: too few steps (996), worse
+54a13bd	1.149806	5.1	discard	DEPTH=3 8x MLP dim=384: 1545 steps, worse than depth=4
+6cab365	1.161045	4.6	discard	ASPECT=64 dim=256 depth=4 8x MLP: more steps but worse
+058ff18	1.153877	6.4	discard	MATRIX_LR=0.02 depth=4 8x: worse, 0.04 is optimal
+1353913	1.145628	6.4	discard	EMBEDDING_LR=0.7 depth=4 8x: worse
+b1f83e1	1.144249	6.4	discard	WARMDOWN=0.6 depth=4 8x: slightly worse than 0.7
+c0507b2	1.147732	6.4	discard	MATRIX_LR=0.06 depth=4 8x: worse
+c125561	1.150836	7.2	discard	MLP 10x depth=4: 1081 steps, worse than 8x
+702175a	1.164424	6.3	discard	no value embeddings: much worse (1.164 vs 1.143)
+7fcca49	1.154845	6.6	discard	all-layer VEs: worse, alternating is optimal
+d068abc	1.150115	6.4	discard	cosine warmdown: worse than linear
+5ad6fc0	1.146822	6.4	discard	SwiGLU compute-parity depth=4 8x: worse than relu^2
+a58f6eb	1.146983	6.4	discard	ADAM_BETAS=(0.9,0.99): worse than (0.8,0.95)
+0323fc6	1.142597	6.1	keep	MLP 7x depth=4 dim=384: 1307 steps, new best
+2f1444b	1.143301	5.7	discard	MLP 6x: worse than 7x sweet spot
+19a4ab0	1.143016	6.1	discard	WARMDOWN=0.75 7x MLP: slightly worse
+6dced2c	1.143168	6.1	discard	Muon NorMuon beta2=0.99: slightly worse than 0.95 (1.143168 vs 1.142597)
+40cf1b7	1.225108	11.4	discard	MQA n_kv_head=1: SDPA GQA slow on GB10 (608 steps vs 1307, 11.7GB vs 6.1GB)
+daaeecc	1.150676	6.1	discard	SCALAR_LR=1.0: worse (scalars need slow adaptation)
+3aa3d91	1.161521	6.1	discard	Muon ns_steps=3: much worse (less accurate orthogonalization)
+73fdccb	1.141695	6.1	keep	EMBEDDING_LR=1.5: new best! higher embedding LR continues to improve
+8751180	1.147362	6.1	discard	EMBEDDING_LR=2.0: worse than 1.5 (1.147 vs 1.142), peak at 1.5
+2d4274d	1.147466	6.1	discard	WARMUP_RATIO=0.03: slightly worse (no warmup is optimal)
+689f29e	1.140832	6.1	keep	FINAL_LR_FRAC=0.05: new best! ending at 5% LR helps over complete decay
+9076ba5	1.142736	6.1	discard	FINAL_LR_FRAC=0.1: worse than 0.05 (1.143 vs 1.141), sweet spot at 0.05
+cb08f3a	1.140978	6.1	discard	WARMDOWN_RATIO=0.75 with FINAL_LR_FRAC=0.05: marginal difference, 0.7 optimal
+f584c8e	1.149064	6.1	discard	no softcap: worse (softcap=15 stabilizes training)
+f04d541	1.146673	6.1	discard	softcap=30: worse than 15 (tighter cap better)
+ad78ed3	1.150190	6.1	discard	constant WD: worse (WD schedule that decays to 0 is better for convergence)
+2efeddf	1.152342	6.1	discard	norm(q) only (no k norm): much worse - both QK norms essential
+1931720	1.150816	6.1	discard	no x0_lambdas: worse (highway connections help even at depth=4)
+99e3de7	1.146045	6.1	discard	ADAM_BETAS=(0.9,0.95): worse than (0.8,0.95) for embeddings
+8f20e3a	1.142945	6.1	discard	WEIGHT_DECAY=0.25: slightly worse than 0.2
+4390135	1.139184	6.1	keep	x0_lambdas init=0.0: new best! starting from zero allows gradual highway activation
+dc342d9	1.142850	6.1	discard	x0_lambdas init=0.2: worse than 0.0 (start small/zero is better)
+bdcc8ad	1.141573	6.1	discard	SCALAR_LR=0.25: worse than 0.5 with x0_init=0.0
+5ad1a06	1.140117	6.1	discard	EMBEDDING_LR=1.7: slightly worse than 1.5 with x0_init=0.0
+d8d64f0	1.154521	5.9	discard	tied VE to wte: worse (1.154 vs 1.139) - VEs need separate representations
+1dcdaba	1.151295	6.1	discard	RoPE base=1000: much worse (base=10000 optimal)
+d4bc809	1.140699	6.1	discard	ve_gate_channels=64: slightly worse than 32 (simpler gate better)
+f7d1df4	1.140913	6.1	discard	MATRIX_LR=0.05: slightly worse than 0.04 (1.141 vs 1.139), optimal at 0.04
+1f282be	1.271351	6.1	discard	EMA decay=0.999: catastrophic (1.271 vs 1.139) - initial weights dominate EMA with only 1296 steps
+2bd6a0c	1.142439	6.1	discard	MATRIX_LR=0.03: worse than 0.04 (1.142 vs 1.139), 0.04 confirmed optimal
+2aca0d4	1.145516	6.1	discard	UNEMBEDDING_LR=0.008: worse than 0.004 (1.146 vs 1.139), higher lm_head LR hurts
+58dfd74	1.144028	6.1	discard	UNEMBEDDING_LR=0.002: worse than 0.004 (1.144 vs 1.139), 0.004 confirmed optimal
+eb50735	1.141574	6.1	discard	SCALAR_LR=1.0: slightly worse than 0.5 (1.142 vs 1.139), 0.5 confirmed optimal
+8ac32a2	1.138734	6.1	keep	Muon beta2=0.9: new best! faster NorMuon normalization improves convergence (1.1387 vs 1.1392)
+0d9bbb5	1.138795	6.1	discard	Muon beta2=0.85: tied with 0.9 (1.1388 vs 1.1387), no clear trend below 0.9
+86349d7	1.139071	6.1	discard	Muon beta2=0.8: slightly worse than 0.9 (1.1391 vs 1.1387), sweet spot at 0.9
+a0a0892	1.140004	6.1	discard	ADAM_BETAS=(0.8,0.9): worse than (0.8,0.95) - AdamW beta2 change doesn't mirror Muon benefit
+bd633eb	1.137934	6.1	keep	WEIGHT_DECAY=0.15: new best! less regularization helps (1.1379 vs 1.1387)
+cc000bc	1.137392	6.1	keep	WEIGHT_DECAY=0.1: new best! WD trend continues downward (1.1374 vs 1.1379)
+7a5af26	1.139342	6.1	discard	WEIGHT_DECAY=0.05: worse than 0.1 (1.1393 vs 1.1374), sweet spot at 0.1
+f1e2cab	1.138107	6.1	discard	Muon momentum->0.9: worse than ->0.95 (1.1381 vs 1.1374), momentum 0.95 optimal
+c711787	1.138635	6.1	discard	x0_lambdas betas=(0.8,0.95): worse than (0.96,0.95) - slower x0 momentum is correct
+717a88b	1.139134	6.1	discard	EMBEDDING_LR=1.3 with WD=0.1: worse (1.139 vs 1.137), 1.5 still optimal
+be5d6d2	1.138004	6.1	discard	EMBEDDING_LR=1.7 with WD=0.1: worse (1.138 vs 1.137), 1.5 confirmed optimal
+29332fe	1.137525	6.1	discard	FINAL_LR_FRAC=0.03: tied with 0.05 (within noise), 0.05 remains default
+eaf8541	1.136886	6.1	keep	softcap=12: new best! tighter logit cap improves (1.1369 vs 1.1374)
+846c90d	1.139091	6.1	discard	softcap=10: worse than 12 (1.1391 vs 1.1369), sweet spot confirmed at 12
+d22dbb5	1.137134	6.1	discard	WARMDOWN_RATIO=0.65: slightly worse than 0.7 (1.1371 vs 1.1369), 0.7 optimal
+652ded8	1.139257	6.2	discard	VE all 4 layers: worse (1.1393 vs 1.1369) - extra params reduce steps, net negative
+884c7dc	1.137143	6.1	discard	ve_gate_channels=16: worse than 32 (1.1371 vs 1.1369), 32 confirmed optimal
+b333ebc	1.137851	6.1	discard	MLP 8x re-test: worse than 7x (1.1379 vs 1.1369), 7x confirmed optimal
+56d2677	1.136403	6.1	keep	RoPE base=50000: new best! larger frequency spread (1.1364 vs 1.1369)
+352b8ef	1.137509	6.1	discard	RoPE base=500000: worse than 50000 (1.1375 vs 1.1364), sweet spot between 50k and 500k
+fbc27b3	1.137945	6.1	discard	RoPE base=100000: worse than 50000 (1.1379 vs 1.1364), 50000 confirmed optimal
+bec3c8f	1.146138	6.1	discard	HEAD_DIM=64 (6 heads): much worse than 128 (1.1461 vs 1.1364), 128 optimal
+1dbc95d	1.137412	6.1	discard	resid_lambdas init=0.9: worse than 1.0 (1.1374 vs 1.1364), init=1.0 optimal
+b16a86a	1.138475	6.1	discard	cosine warmdown: worse than linear (1.1385 vs 1.1364), linear remains optimal
+71ce380	1.138072	6.1	discard	RoPE base=30000: worse than 50000 (1.1381 vs 1.1364), 50k confirmed sweet spot
+565af4d	1.137458	6.1	discard	resid LR=0.1x: worse than 0.01x (1.1375 vs 1.1364), very low resid LR is correct
+6b923c7	1.136985	6.1	discard	WEIGHT_DECAY=0.08: worse than 0.1 (1.1370 vs 1.1364), 0.1 confirmed optimal
+0f2749d	1.136788	6.1	discard	WEIGHT_DECAY=0.12: worse than 0.1 (1.1368 vs 1.1364), 0.1 is the exact optimum
+6c6a5e3	1.462637	6.1	discard	label_smoothing=0.1: catastrophic - inflates val_bpb and slows training (1165 steps vs 1304)
+c0f44db	1.137013	6.1	discard	Muon beta2=0.92: worse than 0.9 (1.1370 vs 1.1364), 0.9 confirmed sweet spot
+7df5bc3	1.136557	6.1	discard	ADAM_BETAS=(0.75,0.95): marginally worse than (0.8,0.95), (0.8,0.95) is optimal

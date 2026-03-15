@@ -1,0 +1,13 @@
+{
+  "id": "exp_138",
+  "description": "softcap=11 (fine-tuning between 10-worse and 12-best)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "softcap=11 is between confirmed 10 (worse) and 12 (best), might find a sweet spot",
+  "config_changes": {"softcap": "11 (was 12)"},
+  "commit": "020e00e",
+  "results": {"val_bpb": 1.134982, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1295, "num_params_M": 23.2, "mfu_percent": 15.85},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.134982 vs 1.134565). 12 > 11 > 10. softcap=12 confirmed best. Try 13 to check other side.",
+  "agent_notes": "Softcap sweet spot is at 12. Try 13 to confirm 12 is the peak or if slightly looser helps.",
+  "error": null
+}

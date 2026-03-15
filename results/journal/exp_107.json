@@ -1,0 +1,13 @@
+{
+  "id": "exp_107",
+  "description": "Muon beta2=0.92 (fine-tuning between 0.9 and 0.95)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "0.92 might be marginally better than 0.9",
+  "config_changes": {"Muon beta2": "0.92 (was 0.9)"},
+  "commit": "c0f44db",
+  "results": {"val_bpb": 1.137013, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1302, "num_params_M": 23.2, "mfu_percent": 15.94},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.137013 vs 1.136403). Muon beta2=0.9 confirmed as optimum.",
+  "agent_notes": "beta2=0.9 is robust. Try ADAM_BETAS beta1=0.75 (going lower than 0.8).",
+  "error": null
+}

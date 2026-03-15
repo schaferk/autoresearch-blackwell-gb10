@@ -1,0 +1,13 @@
+{
+  "id": "exp_081",
+  "description": "ADAM_BETAS=(0.8,0.9) lower beta2 matching Muon finding",
+  "timestamp": "2026-03-13",
+  "hypothesis": "If lower Muon beta2 helps, lower AdamW beta2 might also help by faster variance adaptation",
+  "config_changes": {"ADAM_BETAS": "(0.8, 0.9) was (0.8, 0.95)"},
+  "commit": "a0a0892",
+  "results": {"val_bpb": 1.140004, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1304, "num_params_M": 23.2, "mfu_percent": 15.96},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.140004 vs 1.138734). AdamW beta2 doesn't show same benefit as Muon beta2. (0.8,0.95) remains optimal.",
+  "agent_notes": "Muon and AdamW betas behave differently. The NorMuon normalization is the key mechanism, not AdamW variance.",
+  "error": null
+}

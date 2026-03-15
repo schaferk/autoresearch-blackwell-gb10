@@ -1,0 +1,13 @@
+{
+  "id": "exp_105",
+  "description": "WEIGHT_DECAY=0.12 (fine-tuning other side)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "WD=0.12 might be marginally better",
+  "config_changes": {"WEIGHT_DECAY": "0.12 (was 0.1)"},
+  "commit": "0f2749d",
+  "results": {"val_bpb": 1.136788, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1305, "num_params_M": 23.2, "mfu_percent": 15.98},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.136788 vs 1.136403). WD=0.1 confirmed as exact optimum.",
+  "agent_notes": "WD curve is well-characterized. Moving to label smoothing experiment.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": "exp_091",
+  "description": "softcap=10 (even tighter, trend 30>15>12)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Continue tighter softcap trend",
+  "config_changes": {"softcap": "10 (was 12)"},
+  "commit": "846c90d",
+  "results": {"val_bpb": 1.139091, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1301, "num_params_M": 23.2, "mfu_percent": 15.93},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.139091 vs 1.136886). Trend peaks at softcap=12. Too tight hurts.",
+  "agent_notes": "Softcap optimum: 30>15>12>10. Sweet spot at 12.",
+  "error": null
+}

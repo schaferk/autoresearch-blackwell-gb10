@@ -1,0 +1,13 @@
+{
+  "id": 35,
+  "description": "MATRIX_LR=0.02 with depth=4 8x MLP",
+  "timestamp": "2026-03-13T02:40:00+00:00",
+  "hypothesis": "Lower base LR to compensate for c_fc auto-scaling by sqrt(8)=2.83",
+  "config_changes": [{"param": "MATRIX_LR", "old": "0.04", "new": "0.02"}],
+  "commit": "058ff18",
+  "results": {"val_bpb": 1.153877, "memory_gb": 6.4, "mfu_percent": 16.08, "num_steps": 1241, "num_params_M": 24.4},
+  "decision": "discard",
+  "decision_reasoning": "1.153877 worse than 0.04's 1.143959. Auto-scaling is intentional and works correctly.",
+  "agent_notes": ["MATRIX_LR=0.04 is optimal even with 8x MLP asymmetric matrices"],
+  "error": null
+}

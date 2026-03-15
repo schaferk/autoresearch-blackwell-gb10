@@ -1,0 +1,13 @@
+{
+  "id": "exp_124",
+  "description": "x1_scales (2, n_embd) per-channel scaling vs scalar x1_lambdas (2,)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "Per-channel scaling (768 params each) gives finer control over which x1 features are injected",
+  "config_changes": {"x1": "per-channel x1_scales (2,384) instead of scalar (2,)"},
+  "commit": "406bcf4",
+  "results": {"val_bpb": 1.153739, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1243, "num_params_M": 23.2, "mfu_percent": 15.21},
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.153739 vs 1.135303). Slower (1243 steps, 15.21% MFU). Per-channel scaling is over-parameterized for 1300 steps. Scalar is better.",
+  "agent_notes": "Scalar x1_lambdas is optimal. Will restore scalar and try EMBEDDING_LR=1.4 to re-test on new x1 baseline.",
+  "error": null
+}

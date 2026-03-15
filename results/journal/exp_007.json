@@ -1,0 +1,19 @@
+{
+  "id": 7,
+  "description": "depth=12 with system ptxas: 251 steps - too few",
+  "timestamp": "2026-03-11T18:15:43+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "47086c0",
+  "results": {
+    "val_bpb": 1.249277,
+    "memory_gb": 24.3,
+    "mfu_percent": 16.97,
+    "num_steps": 251,
+    "num_params_M": 135.3
+  },
+  "decision": "discard",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

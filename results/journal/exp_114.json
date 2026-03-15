@@ -1,0 +1,13 @@
+{
+  "id": "exp_114",
+  "description": "MLP 7.5x expansion (hidden=2880, between 7x optimal and 8x tested)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "7.5x might hit a sweet spot between 7x (1.136403) and 8x (1.137851)",
+  "config_changes": {"MLP": "7.5x expansion hidden=(15*n_embd)//2=2880 (was 7*n_embd=2688)"},
+  "commit": "4b6c957",
+  "results": {"val_bpb": 1.137919, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1257, "num_params_M": 23.8, "mfu_percent": 15.83},
+  "decision": "discard",
+  "decision_reasoning": "Worse than 7x (1.137919 vs 1.136403). 7x is the optimal MLP expansion. Fewer steps (1257 vs 1304) due to more params outweighs capacity gains.",
+  "agent_notes": "7x squared-ReLU MLP is confirmed optimal. Will try dense highway connections: adding x1_lambdas (output of layer 0) as additional shortcut for layers 1+.",
+  "error": null
+}

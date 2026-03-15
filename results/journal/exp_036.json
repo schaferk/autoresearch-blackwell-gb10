@@ -1,0 +1,13 @@
+{
+  "id": 36,
+  "description": "EMBEDDING_LR=0.7 for depth=4 8x MLP dim=384",
+  "timestamp": "2026-03-13T02:50:00+00:00",
+  "hypothesis": "dim=384 auto-scales embedding LR by sqrt(2); lower base LR might compensate",
+  "config_changes": [{"param": "EMBEDDING_LR", "old": "1.0", "new": "0.7"}],
+  "commit": "1353913",
+  "results": {"val_bpb": 1.145628, "memory_gb": 6.4, "mfu_percent": 16.08, "num_steps": 1241, "num_params_M": 24.4},
+  "decision": "discard",
+  "decision_reasoning": "1.145628 worse than 1.0's 1.143959. EMBEDDING_LR=1.0 remains optimal.",
+  "agent_notes": ["Embedding LR 1.0 is consistently optimal across model sizes"],
+  "error": null
+}

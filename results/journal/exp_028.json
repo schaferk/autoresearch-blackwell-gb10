@@ -1,0 +1,13 @@
+{
+  "id": 28,
+  "description": "batch=16, total=2^15 (~3034 steps) for depth=4 small model",
+  "timestamp": "2026-03-13T01:30:00+00:00",
+  "hypothesis": "Smaller model (19.7M) may tolerate smaller batch better, getting 3034 steps",
+  "config_changes": [{"param": "TOTAL_BATCH_SIZE", "old": "2^16", "new": "2^15"}, {"param": "DEVICE_BATCH_SIZE", "old": "32", "new": "16"}],
+  "commit": "a226c96",
+  "results": {"val_bpb": 1.151729, "memory_gb": 2.5, "mfu_percent": 14.63, "num_steps": 3034, "num_params_M": 19.7},
+  "decision": "discard",
+  "decision_reasoning": "1.151729 worse than batch=32 1.144633. Smaller batch is worse even for small model.",
+  "agent_notes": ["Batch=32 remains optimal even for 19.7M model", "More steps alone don't compensate for noisier gradients"],
+  "error": null
+}

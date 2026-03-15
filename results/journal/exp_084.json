@@ -1,0 +1,13 @@
+{
+  "id": "exp_084",
+  "description": "WEIGHT_DECAY=0.05 (continuing lower WD trend)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "WD trend continues below 0.1",
+  "config_changes": {"WEIGHT_DECAY": "0.05 (was 0.1)"},
+  "commit": "7a5af26",
+  "results": {"val_bpb": 1.139342, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1304, "num_params_M": 23.2, "mfu_percent": 15.96},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.139342 vs 1.137392). WD=0.1 is the sweet spot. Too little WD hurts generalization.",
+  "agent_notes": "WD optimum: 0.25>0.2>0.15>0.1(best)<0.05. Clear U-shape with minimum at 0.1.",
+  "error": null
+}

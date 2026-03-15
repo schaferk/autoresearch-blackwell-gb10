@@ -1,0 +1,13 @@
+{
+  "id": 22,
+  "description": "Parallel attention+MLP (GPT-J style, single norm per layer)",
+  "timestamp": "2026-03-13T00:30:00+00:00",
+  "hypothesis": "Parallel attention+MLP shares one norm computation and may improve gradient flow",
+  "config_changes": [{"param": "Block.forward", "old": "sequential attn then mlp with separate norms", "new": "parallel: shared norm for both attn and mlp"}],
+  "commit": "d2a5c6d",
+  "results": {"val_bpb": 1.168110, "memory_gb": 10.3, "mfu_percent": 17.32, "num_steps": 649, "num_params_M": 50.3},
+  "decision": "discard",
+  "decision_reasoning": "val_bpb 1.168110 worse than best 1.160160 despite slightly more steps (649 vs 628)",
+  "agent_notes": ["Parallel gets 649 vs 628 steps (3% more) but quality is worse", "Sequential is better here - MLP benefits from seeing attention-corrected residual"],
+  "error": null
+}

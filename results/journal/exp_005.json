@@ -1,0 +1,16 @@
+{
+  "id": 5,
+  "description": "depth=12 dim=768: Triton PTX sm_121a unsupported",
+  "timestamp": "2026-03-11T18:03:31+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "fc525fc",
+  "results": {
+    "val_bpb": null,
+    "memory_gb": 0.0
+  },
+  "decision": "crash",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": "crash"
+}

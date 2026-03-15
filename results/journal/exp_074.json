@@ -1,0 +1,13 @@
+{
+  "id": "exp_074",
+  "description": "MATRIX_LR=0.03 (was 0.04, bracketing optimum)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Lower Muon LR might be better given 0.05 was worse",
+  "config_changes": {"MATRIX_LR": "0.03 (was 0.04)"},
+  "commit": "2bd6a0c",
+  "results": {"val_bpb": 1.142439, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1302, "num_params_M": 23.2, "mfu_percent": 15.94},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.142439 vs 1.139184). MATRIX_LR=0.04 confirmed optimal. Both 0.03 and 0.05 are worse.",
+  "agent_notes": "MATRIX_LR=0.04 is the sweet spot. Moving on to UNEMBEDDING_LR exploration.",
+  "error": null
+}

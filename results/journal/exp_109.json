@@ -1,0 +1,13 @@
+{
+  "id": "exp_109",
+  "description": "DEPTH=5 ASPECT_RATIO=40 dim=256 2-head deeper narrower model",
+  "timestamp": "2026-03-13",
+  "hypothesis": "5-layer 256-dim model has fewer params (~16M vs 23M), giving 1620 steps vs 1304 -- more compute budget for training",
+  "config_changes": {"DEPTH": "5 (was 4)", "ASPECT_RATIO": "40 (was 96)"},
+  "commit": "8af8233",
+  "results": {"val_bpb": 1.155938, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1620, "num_params_M": 16.4, "mfu_percent": 13.11},
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.155938 vs 1.136403). Despite 316 more steps, model is too narrow (dim=256, 2 heads). Capacity is the bottleneck here, not step count.",
+  "agent_notes": "Step-limited hypothesis didn't pan out. At dim=256 model capacity is insufficient. The depth=4 dim=384 config hits the right balance. Will explore architectural quality improvements instead.",
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": 8,
+  "description": "depth=10 dim=640: 354 steps - too few vs depth=8",
+  "timestamp": "2026-03-11T18:24:00+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "a992ba4",
+  "results": {
+    "val_bpb": 1.208302,
+    "memory_gb": 17.1,
+    "mfu_percent": 15.08,
+    "num_steps": 354,
+    "num_params_M": 85.9
+  },
+  "decision": "discard",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

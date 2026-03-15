@@ -1,0 +1,21 @@
+{
+  "id": "exp_060",
+  "description": "constant weight decay (remove WD schedule)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Constant WD=0.2 might be more stable than decaying to 0",
+  "config_changes": {
+    "get_weight_decay": "constant (was (1-progress)*WD)"
+  },
+  "commit": "ad78ed3",
+  "results": {
+    "val_bpb": 1.15019,
+    "peak_vram_mb": 6207.5,
+    "memory_gb": 6.1,
+    "num_steps": 1302,
+    "num_params_M": 23.2
+  },
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.150 vs 1.141). WD schedule decaying to 0 is better for convergence.",
+  "agent_notes": "WD schedule confirmed important.",
+  "error": null
+}

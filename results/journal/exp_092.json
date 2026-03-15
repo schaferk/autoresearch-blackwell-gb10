@@ -1,0 +1,13 @@
+{
+  "id": "exp_092",
+  "description": "WARMDOWN_RATIO=0.65 (less warmdown than 0.7)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Slightly less warmdown gives more time at peak LR for exploration",
+  "config_changes": {"WARMDOWN_RATIO": "0.65 (was 0.7)"},
+  "commit": "d22dbb5",
+  "results": {"val_bpb": 1.137134, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1303, "num_params_M": 23.2, "mfu_percent": 15.95},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.137134 vs 1.136886). WARMDOWN_RATIO=0.7 remains optimal.",
+  "agent_notes": "WD ratio is robust at 0.7. Next: try VE on all 4 layers (currently alternating 2).",
+  "error": null
+}

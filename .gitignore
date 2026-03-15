@@ -1,0 +1,12 @@
+# Large files (available on request)
+results/logs/
+results/metrics/
+results/agent/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store

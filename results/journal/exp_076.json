@@ -1,0 +1,13 @@
+{
+  "id": "exp_076",
+  "description": "UNEMBEDDING_LR=0.002 (0.5x, bracketing lm_head LR)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Lower lm_head LR might reduce overfitting on vocab projection",
+  "config_changes": {"UNEMBEDDING_LR": "0.002 (was 0.004)"},
+  "commit": "58dfd74",
+  "results": {"val_bpb": 1.144028, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1302, "num_params_M": 23.2, "mfu_percent": 15.94},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.144028 vs 1.139184). Both 0.002 and 0.008 are worse than 0.004. UNEMBEDDING_LR=0.004 is optimal.",
+  "agent_notes": "UNEMBEDDING_LR=0.004 confirmed optimal. Moving to SCALAR_LR exploration.",
+  "error": null
+}

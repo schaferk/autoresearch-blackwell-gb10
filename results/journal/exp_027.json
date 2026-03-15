@@ -1,0 +1,13 @@
+{
+  "id": 27,
+  "description": "DEPTH=3, ASPECT_RATIO=128 (dim=384, 1952 steps)",
+  "timestamp": "2026-03-13T01:20:00+00:00",
+  "hypothesis": "Even fewer layers (3) at dim=384 gives 1952 steps",
+  "config_changes": [{"param": "DEPTH", "old": "4", "new": "3"}, {"param": "ASPECT_RATIO", "old": "96", "new": "128"}],
+  "commit": "412ff65",
+  "results": {"val_bpb": 1.147956, "memory_gb": 4.0, "mfu_percent": 14.79, "num_steps": 1952, "num_params_M": 17.9},
+  "decision": "discard",
+  "decision_reasoning": "1.147956 worse than depth=4's 1.144633. Depth=4 is sweet spot at dim=384.",
+  "agent_notes": ["Optimal at depth=4 around 1594 steps", "Trying smaller batch to get more steps without reducing depth"],
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": 13,
+  "description": "Muon momentum ramp 300->150 steps: negligible change",
+  "timestamp": "2026-03-11T19:00:58+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "f3cbb85",
+  "results": {
+    "val_bpb": 1.161735,
+    "memory_gb": 11.3,
+    "mfu_percent": 15.29,
+    "num_steps": 634,
+    "num_params_M": 50.3
+  },
+  "decision": "discard",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

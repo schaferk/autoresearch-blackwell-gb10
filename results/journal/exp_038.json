@@ -1,0 +1,13 @@
+{
+  "id": 38,
+  "description": "MATRIX_LR=0.06 for depth=4 8x MLP",
+  "timestamp": "2026-03-13T03:10:00+00:00",
+  "hypothesis": "Higher LR for larger 8x MLP matrices",
+  "config_changes": [{"param": "MATRIX_LR", "old": "0.04", "new": "0.06"}],
+  "commit": "c0507b2",
+  "results": {"val_bpb": 1.147732, "memory_gb": 6.4, "mfu_percent": 16.12, "num_steps": 1244, "num_params_M": 24.4},
+  "decision": "discard",
+  "decision_reasoning": "1.147732 worse than 0.04's 1.143959. MATRIX_LR=0.04 is robustly optimal.",
+  "agent_notes": ["MATRIX_LR=0.04 optimal across all configurations. Trying MLP ratio refinement (10x between 8x and 12x)."],
+  "error": null
+}

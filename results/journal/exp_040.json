@@ -1,0 +1,13 @@
+{
+  "id": 40,
+  "description": "Ablate value embeddings (no VEs)",
+  "timestamp": "2026-03-13T03:30:00+00:00",
+  "hypothesis": "VEs add extra params/compute; removing them might get more steps with simpler model",
+  "config_changes": [{"param": "has_ve", "old": "alternating layers", "new": "always False"}],
+  "commit": "702175a",
+  "results": {"val_bpb": 1.164424, "memory_gb": 6.3, "mfu_percent": 16.38, "num_steps": 1264, "num_params_M": 18.1},
+  "decision": "discard",
+  "decision_reasoning": "1.164424 much worse than with VEs 1.143959. Value embeddings are crucial.",
+  "agent_notes": ["VEs provide ~0.02 bpb improvement", "Try all-layer VEs vs alternating VEs"],
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": "exp_146",
+  "description": "x1 source from layer-1 output to last layer only (more processed signal)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "Layer-1 output has richer features than layer-0; injecting into last layer provides better late-stage guidance",
+  "config_changes": {"x1 source": "layer-1 output (was layer-0)", "x1 target": "last layer only (was last 2 layers)"},
+  "commit": "fd10815",
+  "results": {"val_bpb": 1.136256, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1297, "num_params_M": 23.2, "mfu_percent": 15.88},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.136256 vs 1.134565). Layer-0 output is better source for x1. Raw/less-processed features help late layers more.",
+  "agent_notes": "x1 from layer-0 to last 2 is robustly optimal. The early, raw features are more complementary for late layers.",
+  "error": null
+}

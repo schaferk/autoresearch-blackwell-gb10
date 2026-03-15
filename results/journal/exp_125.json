@@ -1,0 +1,13 @@
+{
+  "id": "exp_125",
+  "description": "EMBEDDING_LR=1.4 re-test on x1 highway baseline",
+  "timestamp": "2026-03-14",
+  "hypothesis": "With x1 arch, optimal EMBEDDING_LR might shift from 1.5",
+  "config_changes": {"EMBEDDING_LR": "1.4 (was 1.5)"},
+  "commit": "57e2506",
+  "results": {"val_bpb": 1.135303, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1292, "num_params_M": 23.2, "mfu_percent": 15.81},
+  "decision": "discard",
+  "decision_reasoning": "Tied with 1.5 (both 1.135303). EMBEDDING_LR insensitive in [1.4, 1.5] range with x1 arch. Keep 1.5 as canonical.",
+  "agent_notes": "EMBEDDING_LR=1.5 remains optimal (1.4 ties at this precision). Try DEPTH=5 ASPECT_RATIO=64 (same dim=384, more layers).",
+  "error": null
+}

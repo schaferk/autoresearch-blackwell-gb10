@@ -1,0 +1,13 @@
+{
+  "id": 32,
+  "description": "MLP expansion 12x for depth=4",
+  "timestamp": "2026-03-13T02:10:00+00:00",
+  "hypothesis": "Even larger MLP (12x) might help further",
+  "config_changes": [{"param": "MLP ratio", "old": "8", "new": "12"}],
+  "commit": "11b5c7e",
+  "results": {"val_bpb": 1.154794, "memory_gb": 8.0, "mfu_percent": 15.73, "num_steps": 996, "num_params_M": 29.1},
+  "decision": "discard",
+  "decision_reasoning": "1.154794 worse than 8x's 1.143959. Too few steps (996 vs 1244). 8x is sweet spot.",
+  "agent_notes": ["8x MLP is optimal for depth=4 dim=384", "Beyond 8x, step reduction outweighs capacity gain"],
+  "error": null
+}

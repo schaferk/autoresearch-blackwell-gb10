@@ -1,0 +1,22 @@
+{
+  "id": "exp_049",
+  "description": "MQA n_kv_head=1 (save ~5M params in KV matrices + smaller VEs)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Reducing to 1 KV head saves ~5M params (KV matrices + smaller VE tables), giving more steps from ~1307 to ~1680",
+  "config_changes": {
+    "n_kv_head": "1 (was 3=num_heads)"
+  },
+  "commit": "40cf1b7",
+  "results": {
+    "val_bpb": 1.225108,
+    "peak_vram_mb": 11691.7,
+    "memory_gb": 11.4,
+    "num_steps": 608,
+    "num_params_M": 18.2,
+    "mfu_percent": 7.08
+  },
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.225 vs 1.142). SDPA GQA with mismatched head counts (3Q vs 1KV) falls back to slow non-fused path on GB10. Only 608 steps vs 1307 despite smaller model, and VRAM spiked to 11.7GB (vs 6.1GB). Triple failure: fewer steps, worse quality, more VRAM.",
+  "agent_notes": "Key learning: SDPA GQA (mismatched Q/KV head counts) is NOT efficient on GB10 sm_121. Avoid GQA unless we can explicitly expand KV to match Q heads.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": "exp_072",
+  "description": "EMA decay=0.999 for evaluation weights",
+  "timestamp": "2026-03-13",
+  "hypothesis": "EMA of model weights during training gives smoother basin center and better generalization",
+  "config_changes": {"eval": "EMA weights (decay=0.999) instead of final checkpoint"},
+  "commit": "1f282be",
+  "results": {"val_bpb": 1.271351, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1296, "num_params_M": 23.2, "mfu_percent": 15.87},
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.271351 vs 1.139184). With only 1296 steps and decay=0.999, ~27% of EMA weight is on initial (random) model params. Effective window=1000 steps is too large for this training length.",
+  "agent_notes": "EMA concept is sound but decay must match training length. For ~1300 steps, need decay~0.99 (window=100 steps) not 0.999 (window=1000 steps). Or: only start EMA after warmup. Skipping further EMA exploration for now.",
+  "error": null
+}

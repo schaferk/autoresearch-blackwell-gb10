@@ -1,0 +1,19 @@
+{
+  "id": "exp_057",
+  "description": "warmdown_ratio=0.75 (duplicate/already logged)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "NA",
+  "config_changes": {},
+  "commit": "cb08f3a",
+  "results": {
+    "val_bpb": 1.140978,
+    "peak_vram_mb": 6207.5,
+    "memory_gb": 6.1,
+    "num_steps": 1300,
+    "num_params_M": 23.2
+  },
+  "decision": "discard",
+  "decision_reasoning": "Already logged in exp_056.",
+  "agent_notes": "",
+  "error": null
+}

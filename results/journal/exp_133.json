@@ -1,0 +1,13 @@
+{
+  "id": "exp_133",
+  "description": "FINAL_LR_FRAC=0.1 (was 0.05, test ending at 10% peak LR)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "If 0.05 improved over 0.0, perhaps 0.1 continues the trend and maintains even more learning signal",
+  "config_changes": {"FINAL_LR_FRAC": "0.1 (was 0.05)"},
+  "commit": "440bce8",
+  "results": {"val_bpb": 1.135392, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1298, "num_params_M": 23.2, "mfu_percent": 15.89},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.135392 vs 1.134565). Not a monotonic trend - 0.05 is the sweet spot between 0.0 and 0.1.",
+  "agent_notes": "FINAL_LR_FRAC=0.05 confirmed optimal. Try softcap=11 fine-tuning or SCALAR_LR with new x1 arch.",
+  "error": null
+}

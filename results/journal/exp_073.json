@@ -1,0 +1,13 @@
+{
+  "id": "exp_073",
+  "description": "MATRIX_LR=0.05 (was 0.04, testing higher Muon LR)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Higher Muon LR for matrix parameters may accelerate convergence",
+  "config_changes": {"MATRIX_LR": "0.05 (was 0.04)"},
+  "commit": "f7d1df4",
+  "results": {"val_bpb": 1.140913, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1302, "num_params_M": 23.2, "mfu_percent": 15.94},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.140913 vs 1.139184). MATRIX_LR=0.04 remains optimal. Too high Muon LR hurts.",
+  "agent_notes": "Will try MATRIX_LR=0.03 to bracket the optimum.",
+  "error": null
+}

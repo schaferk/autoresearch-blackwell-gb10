@@ -1,0 +1,19 @@
+{
+  "id": 4,
+  "description": "TOTAL_BATCH=2^15 batch=16: 1175 steps - too noisy",
+  "timestamp": "2026-03-11T18:01:18+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "d324222",
+  "results": {
+    "val_bpb": 1.167819,
+    "memory_gb": 5.9,
+    "mfu_percent": 14.27,
+    "num_steps": 1175,
+    "num_params_M": 50.3
+  },
+  "decision": "discard",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

@@ -1,0 +1,21 @@
+{
+  "id": "exp_062",
+  "description": "remove x0_lambdas highway connections",
+  "timestamp": "2026-03-13",
+  "hypothesis": "At depth=4, highway connections might not be needed - simplification win",
+  "config_changes": {
+    "x0_lambdas": "removed entirely"
+  },
+  "commit": "1931720",
+  "results": {
+    "val_bpb": 1.150816,
+    "peak_vram_mb": 6207.5,
+    "memory_gb": 6.1,
+    "num_steps": 1320,
+    "num_params_M": 23.2
+  },
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.151 vs 1.141). Highway connections help even in shallow 4-layer model.",
+  "agent_notes": "x0_lambdas essential despite depth=4.",
+  "error": null
+}

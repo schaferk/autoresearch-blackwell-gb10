@@ -1,0 +1,13 @@
+{
+  "id": 45,
+  "description": "MLP 7x (~1307 steps, fine-grained between 4x and 8x)",
+  "timestamp": "2026-03-13T04:30:00+00:00",
+  "hypothesis": "7x might have better step/capacity balance than 8x",
+  "config_changes": [{"param": "MLP ratio", "old": "8", "new": "7"}],
+  "commit": "0323fc6",
+  "results": {"val_bpb": 1.142597, "memory_gb": 6.1, "mfu_percent": 16.00, "num_steps": 1307, "num_params_M": 23.2},
+  "decision": "keep",
+  "decision_reasoning": "NEW BEST: 1.142597 < 1.143959 (8x). 7x has better step/capacity balance (1307 vs 1244 steps).",
+  "agent_notes": ["MLP ratio 7x is new sweet spot", "Continue searching: try 6x to check trend", "4x=1597/1.144, 7x=1307/1.142, 8x=1244/1.143, 10x=1081/1.150"],
+  "error": null
+}

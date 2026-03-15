@@ -1,0 +1,13 @@
+{
+  "id": "exp_132",
+  "description": "ADAM_BETAS beta1=0.75 (testing lower from 0.8)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "Lower beta1 would give noisier but fresher gradient estimates for Adam scalar updates",
+  "config_changes": {"ADAM_BETAS": "(0.75, 0.95) was (0.8, 0.95)"},
+  "commit": "b03b288",
+  "results": {"val_bpb": 1.136893, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1298, "num_params_M": 23.2, "mfu_percent": 15.89},
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.136893 vs 1.134565 best). beta1=0.8 is solidly optimal. 0.75 too noisy.",
+  "agent_notes": "Adam beta1=0.8 robustly optimal. Try FINAL_LR_FRAC=0.1 or softcap tuning next.",
+  "error": null
+}

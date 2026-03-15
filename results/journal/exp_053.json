@@ -1,0 +1,13 @@
+{
+  "id": "exp_053",
+  "description": "EMBEDDING_LR=2.0 (testing even higher embedding LR)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Continue trend: 0.7<1.0<1.5, so 2.0 might be even better",
+  "config_changes": {"EMBEDDING_LR": "2.0 (was 1.5)"},
+  "commit": "8751180",
+  "results": {"val_bpb": 1.147362, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1303, "num_params_M": 23.2},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.147362 vs 1.141695). Trend peaks at 1.5. Too high LR causes embedding instability.",
+  "agent_notes": "EMBEDDING_LR optimal around 1.5. Not a monotonic relationship.",
+  "error": null
+}

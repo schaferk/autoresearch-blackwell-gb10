@@ -1,0 +1,13 @@
+{
+  "id": 34,
+  "description": "ASPECT_RATIO=64, dim=256 with depth=4 8x MLP",
+  "timestamp": "2026-03-13T02:30:00+00:00",
+  "hypothesis": "Smaller dim (256) with 8x MLP gives more steps (~1861) at depth=4",
+  "config_changes": [{"param": "ASPECT_RATIO", "old": "96", "new": "64"}, {"param": "effective dim", "old": "384", "new": "256"}],
+  "commit": "6cab365",
+  "results": {"val_bpb": 1.161045, "memory_gb": 4.6, "mfu_percent": 13.13, "num_steps": 1861, "num_params_M": 13.6},
+  "decision": "discard",
+  "decision_reasoning": "1.161045 worse than dim=384 1.143959. dim=384 quality advantage over dim=256 is large.",
+  "agent_notes": ["dim=384 is clearly optimal for depth=4 8x MLP", "Now tune hyperparameters for the depth=4 dim=384 8x MLP config"],
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": 67,
+  "description": "SCALAR_LR=0.25: worse than 0.5 with x0_init=0.0",
+  "timestamp": "2026-03-13T19:04:48+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "bdcc8ad",
+  "results": {
+    "val_bpb": 1.141573,
+    "memory_gb": 6.1,
+    "mfu_percent": 15.96,
+    "num_steps": 1303,
+    "num_params_M": 23.2
+  },
+  "decision": "discard",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

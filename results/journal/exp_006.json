@@ -1,0 +1,16 @@
+{
+  "id": 6,
+  "description": "dim=640 n_head=5: same Triton PTX sm_121a issue",
+  "timestamp": "2026-03-11T18:05:28+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "8cef7d6",
+  "results": {
+    "val_bpb": null,
+    "memory_gb": 0.0
+  },
+  "decision": "crash",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": "crash"
+}

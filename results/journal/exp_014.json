@@ -1,0 +1,19 @@
+{
+  "id": 14,
+  "description": "EMBEDDING_LR=1.0: marginal improvement over 0.6",
+  "timestamp": "2026-03-11T19:08:13+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "775b973",
+  "results": {
+    "val_bpb": 1.161098,
+    "memory_gb": 11.3,
+    "mfu_percent": 15.2,
+    "num_steps": 630,
+    "num_params_M": 50.3
+  },
+  "decision": "keep",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

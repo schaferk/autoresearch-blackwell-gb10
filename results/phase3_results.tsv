@@ -1,0 +1,42 @@
+exp_109	DEPTH=5 ASPECT_RATIO=40 dim=256	1.155938	6207.5	6.1	1620	16.4	13.11
+exp_110	SwiGLU MLP hidden=1792 param-parity	1.146310	6207.5	6.1	1276	23.2	15.62
+exp_111	Parallel transformer block (shared norm)	1.161546	6207.5	6.1	1338	23.2	16.38
+exp_112	WARMUP_RATIO=0.01 (1% LR warmup)	1.141638	6207.5	6.1	1303	23.2	15.96
+exp_113	WD floor=0.02 (decay to 0.02 not 0)	1.137004	6207.5	6.1	1304	23.2	15.96
+exp_114	MLP 7.5x expansion hidden=2880	1.137919	6207.5	6.1	1257	23.8	15.83
+exp_115	x1_lambdas highway from layer-0 output	1.135924	6207.5	6.1	1296	23.2	15.86
+exp_116	x1+x2_lambdas dense highway (layers 0+1 outputs)	1.137937	6207.5	6.1	1296	23.2	15.87
+exp_117	x1_lambdas init=0.01 (bootstrap highway)	1.136863	6207.5	6.1	1294	23.2	15.84
+exp_118	x1_lambda only to last layer	1.135461	6207.5	6.1	1299	23.2	15.90
+exp_119	x1_lambdas to last 2 layers (layers 2,3)	1.135303	6207.5	6.1	1295	23.2	15.85
+exp_120	norm(x1) injection to last 2 layers	1.138328	6207.5	6.1	1297	23.2	15.87
+exp_121	x1_lambda only to layer 2 (second-to-last)	1.136488	6207.5	6.1	1300	23.2	15.91
+exp_122	x1 to {2,3} + x2 (layer-1) to {3}	1.137983	6207.5	6.1	1296	23.2	15.86
+exp_123	WARMDOWN_RATIO=0.75 with x1 arch	1.135556	6207.5	6.1	1299	23.2	15.91
+exp_124	per-channel x1_scales (2,384) vs scalar	1.153739	6207.5	6.1	1243	23.2	15.21
+exp_125	EMBEDDING_LR=1.4 re-test with x1 arch	1.135303	6207.5	6.1	1292	23.2	15.81
+exp_126	DEPTH=5 ASPECT_RATIO=64 dim=384 deeper	1.141348	6207.5	6.1	1064	29.0	15.74
+exp_127	x0_lambdas to last 2 layers only	1.138882	6207.5	6.1	1301	23.2	15.92
+exp_128	EMBEDDING_LR=1.6 with x1 arch	1.134565	6207.5	6.1	1299	23.2	15.90
+exp_129	EMBEDDING_LR=1.7 with x1 arch	1.135425	6207.5	6.1	1299	23.2	15.90
+exp130	Muon beta2=0.88 (re-test with x1+EMBEDDING_LR=1.6 baseline)	1.134949	discard	6c45777
+exp131	ADAM_BETAS beta1=0.85 (re-test with x1 baseline)	1.135843	discard	083de07
+exp132	ADAM_BETAS beta1=0.75 (testing lower from optimal 0.8)	1.136893	discard	b03b288
+exp133	FINAL_LR_FRAC=0.1 (test ending at 10% peak LR)	1.135392	discard	440bce8
+exp134	x0_lambdas first 2 layers only (split with x1 on last 2)	1.140409	discard	b1fc9e3
+exp135	UNEMBEDDING_LR=0.006 (test higher lm_head LR)	1.139362	discard	19842c2
+exp136	UNEMBEDDING_LR=0.002 (test lower direction)	1.140323	discard	44fba4f
+exp137	ve_gate_channels=64 (more expressive VE gate)	1.136697	discard	524d617
+exp138	softcap=11 (fine-tuning between 10 and 12)	1.134982	discard	020e00e
+exp139	softcap=13 (test above 12 to confirm peak)	1.134923	discard	adc3a96
+exp140	MLP expansion 6x (was 7x, test narrower MLP)	1.138568	discard	32e154f
+exp141	MLP expansion 8x (test wider than 7x optimal)	1.138431	discard	29b4915
+exp142	GQA n_kv_head=1 (MQA: 3Q, 1KV) - inefficient on GB10	1.220716	discard	6f2c81a
+exp143	VE on all 4 layers (was alternating 1,3)	1.142438	discard	98bd82c
+exp144	QKV-Norm (add V normalization, V-Norm)	1.153117	discard	df8d758
+exp145	x0/x1_lambdas init=0.05 (was 0.0 zero init)	1.142435	discard	7c5aeca
+exp146	x1 from layer-1 to last layer (more processed source)	1.136256	discard	fd10815
+exp147	x0/x1 optimizer beta1=0.9 (was 0.96)	1.137372	discard	c521f75
+exp148	x0/x1 beta1=0.99 (bracket 0.96 optimal)	1.135239	discard	c78e258
+exp149	x0/x1 beta1=0.97 (fine-tuning between 0.96 and 0.99)	1.135392	discard	bcb240f
+exp150	HEAD_DIM=96 (4 heads vs 3 heads with same dim=384)	1.135804	discard	7fdafb8

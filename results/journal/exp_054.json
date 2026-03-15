@@ -1,0 +1,13 @@
+{
+  "id": "exp_054",
+  "description": "WARMUP_RATIO=0.03 (short 3% warmup)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Short warmup might stabilize early training when embedding LR is high (1.5)",
+  "config_changes": {"WARMUP_RATIO": "0.03 (was 0.0)"},
+  "commit": "2d4274d",
+  "results": {"val_bpb": 1.147466, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1299, "num_params_M": 23.2},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.147466 vs 1.141695). No warmup is optimal - the model learns well from step 0 with the current LR schedule.",
+  "agent_notes": "WARMUP_RATIO=0.0 confirmed optimal.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": 39,
+  "description": "MLP 10x (between 8x best and 12x worse)",
+  "timestamp": "2026-03-13T03:20:00+00:00",
+  "hypothesis": "10x might be better than 8x if the quality gain exceeds step loss",
+  "config_changes": [{"param": "MLP ratio", "old": "8", "new": "10"}],
+  "commit": "c125561",
+  "results": {"val_bpb": 1.150836, "memory_gb": 7.2, "mfu_percent": 15.54, "num_steps": 1081, "num_params_M": 26.7},
+  "decision": "discard",
+  "decision_reasoning": "1.150836 worse than 8x's 1.143959. 1081 steps is too few. 8x is the definitive sweet spot.",
+  "agent_notes": ["8x is optimal for depth=4 dim=384", "Steps drop significantly: 4x=1597, 8x=1244, 10x=1081, 12x=996"],
+  "error": null
+}

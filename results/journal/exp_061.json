@@ -1,0 +1,21 @@
+{
+  "id": "exp_061",
+  "description": "norm(q) only, not norm(k)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Allowing k to have variable magnitude could give more expressive attention",
+  "config_changes": {
+    "attn_norm": "q only (was q and k)"
+  },
+  "commit": "2efeddf",
+  "results": {
+    "val_bpb": 1.152342,
+    "peak_vram_mb": 6207.5,
+    "memory_gb": 6.1,
+    "num_steps": 1314,
+    "num_params_M": 23.2
+  },
+  "decision": "discard",
+  "decision_reasoning": "Much worse (1.152 vs 1.141). Both Q and K norms are essential.",
+  "agent_notes": "QK-norm: both Q and K need normalization.",
+  "error": null
+}

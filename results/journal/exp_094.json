@@ -1,0 +1,13 @@
+{
+  "id": "exp_094",
+  "description": "ve_gate_channels=16 (was 32, simpler gate)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Simpler gate with 16 channels might be sufficient",
+  "config_changes": {"ve_gate_channels": "16 (was 32)"},
+  "commit": "884c7dc",
+  "results": {"val_bpb": 1.137143, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1305, "num_params_M": 23.2, "mfu_percent": 15.98},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.137143 vs 1.136886). ve_gate_channels=32 remains optimal.",
+  "agent_notes": "Both 16 and 64 are worse than 32. 32 is the sweet spot. Try MLP expansion re-evaluation with new config.",
+  "error": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": 12,
+  "description": "WARMDOWN_RATIO=0.9: slightly worse than 0.7",
+  "timestamp": "2026-03-11T18:53:42+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "eef5cdb",
+  "results": {
+    "val_bpb": 1.16265,
+    "memory_gb": 11.3,
+    "mfu_percent": 15.19,
+    "num_steps": 630,
+    "num_params_M": 50.3
+  },
+  "decision": "discard",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

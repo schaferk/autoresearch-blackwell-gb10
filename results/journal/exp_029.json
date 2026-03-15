@@ -1,0 +1,13 @@
+{
+  "id": 29,
+  "description": "WINDOW_PATTERN=LLLL for depth=4 (all full-context layers)",
+  "timestamp": "2026-03-13T01:40:00+00:00",
+  "hypothesis": "With depth=4, SLLL gives only 1 short-window layer; LLLL may be better",
+  "config_changes": [{"param": "WINDOW_PATTERN", "old": "SLLL", "new": "LLLL"}],
+  "commit": "0c4fcd0",
+  "results": {"val_bpb": 1.144418, "memory_gb": 4.9, "mfu_percent": 16.12, "num_steps": 1597, "num_params_M": 19.7},
+  "decision": "keep",
+  "decision_reasoning": "NEW BEST: 1.144418 < 1.144633. Tiny improvement. LLLL is simpler and slightly better for depth=4.",
+  "agent_notes": ["LLLL simplifies architecture (no short window layers) and is marginally better", "Consistent with finding that short windows hurt with shallow models"],
+  "error": null
+}

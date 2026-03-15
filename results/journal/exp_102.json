@@ -1,0 +1,13 @@
+{
+  "id": "exp_102",
+  "description": "RoPE base=30000 (fine-tuning between 10k and 50k)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "30000 might be closer to sweet spot than 10000",
+  "config_changes": {"RoPE base": "30000 (was 10000)"},
+  "commit": "71ce380",
+  "results": {"val_bpb": 1.138072, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1303, "num_params_M": 23.2, "mfu_percent": 15.95},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.138072 vs 1.136403). Both 30k and 100k are worse than 50k. 50000 is confirmed optimum.",
+  "agent_notes": "RoPE sweep: 10k(1.1369)<30k(1.1381)<50k(1.1364,best)>100k(1.1379)>500k(1.1375). Try other directions.",
+  "error": null
+}

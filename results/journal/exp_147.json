@@ -1,0 +1,13 @@
+{
+  "id": "exp_147",
+  "description": "x0/x1 optimizer beta1=0.9 (was 0.96, test faster adaptation)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "Faster Adam momentum for highway lambdas allows more rapid adaptation during training",
+  "config_changes": {"x0/x1_lambdas Adam beta1": "0.9 (was 0.96)"},
+  "commit": "c521f75",
+  "results": {"val_bpb": 1.137372, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1296, "num_params_M": 23.2, "mfu_percent": 15.87},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.137372 vs 1.134565). Slower beta1=0.96 is better for highway params. Stable, accumulate gradient slowly.",
+  "agent_notes": "x0/x1 betas=(0.96, 0.95) optimal. Try beta1=0.99 (even slower) to bracket the optimum.",
+  "error": null
+}

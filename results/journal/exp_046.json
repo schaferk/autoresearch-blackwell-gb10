@@ -1,0 +1,13 @@
+{
+  "id": 46,
+  "description": "MLP 6x (searching below 7x best)",
+  "timestamp": "2026-03-13T04:40:00+00:00",
+  "hypothesis": "6x might have better step/capacity balance than 7x",
+  "config_changes": [{"param": "MLP ratio", "old": "7", "new": "6"}],
+  "commit": "2f1444b",
+  "results": {"val_bpb": 1.143301, "memory_gb": 5.7, "mfu_percent": 15.82, "num_steps": 1373, "num_params_M": 22.0},
+  "decision": "discard",
+  "decision_reasoning": "1.143301 worse than 7x's 1.142597. 7x is the MLP ratio sweet spot.",
+  "agent_notes": ["MLP ratio 7x is confirmed optimal: 4x=1.144, 6x=1.143, 7x=1.142 (best), 8x=1.143, 10x=1.150"],
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": 33,
+  "description": "DEPTH=3, ASPECT_RATIO=128 (dim=384) with 8x MLP",
+  "timestamp": "2026-03-13T02:20:00+00:00",
+  "hypothesis": "Fewer layers (3) with 8x MLP gives more steps at same dim",
+  "config_changes": [{"param": "DEPTH", "old": "4", "new": "3"}, {"param": "ASPECT_RATIO", "old": "96", "new": "128"}],
+  "commit": "54a13bd",
+  "results": {"val_bpb": 1.149806, "memory_gb": 5.1, "mfu_percent": 15.78, "num_steps": 1545, "num_params_M": 21.4},
+  "decision": "discard",
+  "decision_reasoning": "1.149806 worse than depth=4 1.143959. Depth=4 is solid sweet spot even with 8x MLP.",
+  "agent_notes": ["Depth=4 with 8x MLP is robust optimum", "Try dim=256 with depth=4 8x MLP for more steps"],
+  "error": null
+}

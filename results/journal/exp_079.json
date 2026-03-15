@@ -1,0 +1,13 @@
+{
+  "id": "exp_079",
+  "description": "Muon beta2=0.85 (continuing trend from 0.95->0.9)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "beta2=0.85 continues improvement trend from 0.95->0.9",
+  "config_changes": {"Muon beta2": "0.85 (was 0.9)"},
+  "commit": "0d9bbb5",
+  "results": {"val_bpb": 1.138795, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1303, "num_params_M": 23.2, "mfu_percent": 15.95},
+  "decision": "discard",
+  "decision_reasoning": "Essentially the same as beta2=0.9 (1.138795 vs 1.138734). No clear trend. beta2=0.9 remains best.",
+  "agent_notes": "beta2=0.85 and 0.9 are statistically tied. Try 0.8 to see if lower continues to help.",
+  "error": null
+}

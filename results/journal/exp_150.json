@@ -1,0 +1,13 @@
+{
+  "id": "exp_150",
+  "description": "HEAD_DIM=96 (4 attention heads instead of 3 with HEAD_DIM=128)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "More heads with smaller dim per head allows more diverse attention patterns",
+  "config_changes": {"HEAD_DIM": "96 (was 128), num_heads: 4 (was 3)"},
+  "commit": "7fdafb8",
+  "results": {"val_bpb": 1.135804, "peak_vram_mb": 6209.2, "memory_gb": 6.1, "num_steps": 1291, "num_params_M": 23.2, "mfu_percent": 15.80},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.135804 vs 1.134565). 3 heads with 128 dim is better than 4 heads with 96 dim at equal params.",
+  "agent_notes": "HEAD_DIM=128 (3 heads) confirmed optimal for dim=384. Try TOTAL_BATCH_SIZE variation or new architectural idea.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": "exp_077",
+  "description": "SCALAR_LR=1.0 (was 0.5, higher x0/resid scalar LR)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "x0_lambdas need higher LR to grow faster from zero initialization",
+  "config_changes": {"SCALAR_LR": "1.0 (was 0.5)"},
+  "commit": "eb50735",
+  "results": {"val_bpb": 1.141574, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1302, "num_params_M": 23.2, "mfu_percent": 15.94},
+  "decision": "discard",
+  "decision_reasoning": "Slightly worse (1.141574 vs 1.139184). SCALAR_LR=0.5 remains optimal.",
+  "agent_notes": "Both 0.25 and 1.0 are worse than 0.5. Moving to Muon beta2 exploration.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "id": 20,
+  "description": "HEAD_DIM=64 (8 heads instead of 4 for dim=512)",
+  "timestamp": "2026-03-13T00:10:00+00:00",
+  "hypothesis": "More attention heads with smaller head_dim may capture more diverse representations",
+  "config_changes": [{"param": "HEAD_DIM", "old": "128", "new": "64"}],
+  "commit": "2c6471a",
+  "results": {"val_bpb": 1.177779, "memory_gb": 11.3, "mfu_percent": 16.71, "num_steps": 627, "num_params_M": 50.3},
+  "decision": "discard",
+  "decision_reasoning": "val_bpb 1.177779 is much worse than best 1.160160; larger head_dim=128 is better for this model size",
+  "agent_notes": ["HEAD_DIM=128 is clearly superior for this model at dim=512"],
+  "error": null
+}

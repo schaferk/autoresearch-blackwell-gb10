@@ -1,0 +1,22 @@
+{
+  "id": "exp_065",
+  "description": "x0_lambdas init=0.0 (highway starts from zero)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "Starting x0_lambdas at 0 instead of 0.1 lets highway connections grow from zero, more flexible",
+  "config_changes": {
+    "x0_lambdas_init": "0.0 (was 0.1)"
+  },
+  "commit": "4390135",
+  "results": {
+    "val_bpb": 1.139184,
+    "peak_vram_mb": 6207.5,
+    "memory_gb": 6.1,
+    "num_steps": 1303,
+    "num_params_M": 23.2,
+    "mfu_percent": 15.95
+  },
+  "decision": "keep",
+  "decision_reasoning": "New best! 1.139184 vs 1.140832. Starting x0_lambdas at 0.0 allows highway connections to be selectively activated during training.",
+  "agent_notes": "Trend: init=0.0 > init=0.1 > init=0.2. Highway starts at zero and grows where needed.",
+  "error": null
+}

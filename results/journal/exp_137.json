@@ -1,0 +1,13 @@
+{
+  "id": "exp_137",
+  "description": "ve_gate_channels=64 (was 32, more expressive VE gate)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "More input channels to the VE gate allows richer gating signal for value embedding mixing",
+  "config_changes": {"ve_gate_channels": "64 (was 32)"},
+  "commit": "524d617",
+  "results": {"val_bpb": 1.136697, "peak_vram_mb": 6207.6, "memory_gb": 6.1, "num_steps": 1297, "num_params_M": 23.2, "mfu_percent": 15.88},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.136697 vs 1.134565). 32 channels is sufficient for VE gating; more channels add noise.",
+  "agent_notes": "VE gate 32 channels optimal. Try softcap=11 fine-tuning or MLP expansion tweak.",
+  "error": null
+}

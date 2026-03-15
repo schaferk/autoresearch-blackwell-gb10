@@ -1,0 +1,19 @@
+{
+  "id": 3,
+  "description": "TOTAL_BATCH=2^16 batch=32 grad_accum=1: 628 steps",
+  "timestamp": "2026-03-11T17:54:14+00:00",
+  "hypothesis": null,
+  "config_changes": [],
+  "commit": "8c000a9",
+  "results": {
+    "val_bpb": 1.164009,
+    "memory_gb": 11.3,
+    "mfu_percent": 15.13,
+    "num_steps": 628,
+    "num_params_M": 50.3
+  },
+  "decision": "keep",
+  "decision_reasoning": "from results.tsv",
+  "agent_notes": [],
+  "error": null
+}

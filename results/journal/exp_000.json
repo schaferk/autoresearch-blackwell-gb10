@@ -1,0 +1,91 @@
+{
+  "id": 0,
+  "description": "baseline (FA3->SDPA, cu130, GB10 FLOPS)",
+  "timestamp": "2026-03-11T21:24:07.063965+00:00",
+  "hypothesis": "Establish GB10 baseline. Unmodified architecture from upstream, only FA3->SDPA and FLOPS constant changes.",
+  "config_changes": [
+    {
+      "param": "attention",
+      "old": "FA3 (flash_attn_func)",
+      "new": "PyTorch SDPA (scaled_dot_product_attention)"
+    },
+    {
+      "param": "GB10_BF16_PEAK_FLOPS",
+      "old": "989.5e12 (H100)",
+      "new": "213e12 (GB10 measured)"
+    },
+    {
+      "param": "CUDA index",
+      "old": "cu128",
+      "new": "cu130"
+    }
+  ],
+  "diff": null,
+  "diff_stats": null,
+  "commit": "0d0ae7b",
+  "results": {
+    "val_bpb": 1.463472,
+    "training_seconds": 303.1,
+    "total_seconds": 424.6,
+    "peak_vram_mb": 45012.5,
+    "mfu_percent": 16.12,
+    "total_tokens_M": 48.8,
+    "num_steps": 93.0,
+    "num_params_M": 50.3,
+    "depth": 8.0,
+    "memory_gb": 44.0
+  },
+  "metrics_summary": {
+    "sample_count": 168,
+    "gpu_temp": {
+      "min": 49,
+      "max": 87,
+      "mean": 79.0,
+      "p50": 82
+    },
+    "gpu_util": {
+      "min": 0,
+      "max": 96,
+      "mean": 87.9,
+      "p50": 96
+    },
+    "gpu_power": {
+      "min": 12.2,
+      "max": 87.3,
+      "mean": 77.8,
+      "p50": 84.2
+    },
+    "cpu_util": {
+      "min": 8.4,
+      "max": 21.7,
+      "mean": 11.3,
+      "p50": 10.7
+    },
+    "ram_used": {
+      "min": 10.5,
+      "max": 64.9,
+      "mean": 62.3,
+      "p50": 64.2
+    }
+  },
+  "decision": "keep",
+  "decision_reasoning": "Baseline established. val_bpb=1.463472, 93 steps in 5min. GB10 ~10x slower throughput than H100.",
+  "agent_notes": [
+    {
+      "time": 0.0,
+      "text": "GB10 processes ~49M tokens vs ~500M on H100 in same 5min budget."
+    },
+    {
+      "time": 0.0,
+      "text": "MFU 16.12% with corrected FLOPS constant. VRAM usage 44GB of 128GB available."
+    },
+    {
+      "time": 0.0,
+      "text": "Key constraint: step-limited, not VRAM-limited. Must maximize learning per step."
+    }
+  ],
+  "duration_seconds": {
+    "total": 0.0
+  },
+  "error": null
+}

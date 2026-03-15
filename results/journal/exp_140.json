@@ -1,0 +1,13 @@
+{
+  "id": "exp_140",
+  "description": "MLP expansion 6x (was 7x, test narrower MLP)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "Narrower MLP reduces params, allows more steps, might help with limited budget",
+  "config_changes": {"MLP expansion": "6x (was 7x)"},
+  "commit": "32e154f",
+  "results": {"val_bpb": 1.138568, "peak_vram_mb": 5812.2, "memory_gb": 5.7, "num_steps": 1359, "num_params_M": 22.0, "mfu_percent": 15.66},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.138568 vs 1.134565). Fewer params/smaller MLP hurts quality despite more steps.",
+  "agent_notes": "7x MLP is better than 6x. Try 8x to see if more width helps.",
+  "error": null
+}

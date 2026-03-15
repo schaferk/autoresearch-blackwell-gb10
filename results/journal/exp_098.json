@@ -1,0 +1,13 @@
+{
+  "id": "exp_098",
+  "description": "RoPE base=100000 (bracketing 50000 and 500000)",
+  "timestamp": "2026-03-13",
+  "hypothesis": "100000 might sit between 50000 and 500000 to find optimum",
+  "config_changes": {"RoPE base": "100000 (was 500000)"},
+  "commit": "fbc27b3",
+  "results": {"val_bpb": 1.137945, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1305, "num_params_M": 23.2, "mfu_percent": 15.97},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.137945 vs 1.136403). RoPE base=50000 confirmed as optimum (10k->50k better, 100k/500k worse).",
+  "agent_notes": "RoPE optimum: 1000<<10000<50000(best)>100000>500000. Going with base=50000. Try HEAD_DIM=64.",
+  "error": null
+}

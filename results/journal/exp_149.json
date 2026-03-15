@@ -1,0 +1,13 @@
+{
+  "id": "exp_149",
+  "description": "x0/x1 optimizer beta1=0.97 (fine-tuning between 0.96 and 0.99)",
+  "timestamp": "2026-03-14",
+  "hypothesis": "0.97 is between confirmed best 0.96 and second-best 0.99",
+  "config_changes": {"x0/x1_lambdas Adam beta1": "0.97 (was 0.96)"},
+  "commit": "bcb240f",
+  "results": {"val_bpb": 1.135392, "peak_vram_mb": 6207.5, "memory_gb": 6.1, "num_steps": 1292, "num_params_M": 23.2, "mfu_percent": 15.82},
+  "decision": "discard",
+  "decision_reasoning": "Worse (1.135392 vs 1.134565). Ordering: 0.9 < 0.99 < 0.97 < 0.96 (best). 0.96 is clearly optimal.",
+  "agent_notes": "x0/x1 beta1=0.96 confirmed as robust peak. Try x1 at 2x LR (separate optimizer group) or HEAD_DIM=96.",
+  "error": null
+}
