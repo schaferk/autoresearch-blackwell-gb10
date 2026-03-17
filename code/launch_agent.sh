@@ -21,7 +21,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ANGLE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-REPO_DIR="$(cd "$ANGLE_DIR/../repo" && pwd)"
+REPO_DIR="$(cd "$ANGLE_DIR/../autoresearch" && pwd)"
 RESULTS_DIR="$ANGLE_DIR/results"
 AGENT_DIR="$RESULTS_DIR/agent"
 METRICS_DIR="$RESULTS_DIR/metrics"
