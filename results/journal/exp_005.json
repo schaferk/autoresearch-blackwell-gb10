@@ -1,16 +1,16 @@
 {
-  "id": 5,
-  "description": "depth=12 dim=768: Triton PTX sm_121a unsupported",
-  "timestamp": "2026-03-11T18:03:31+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "fc525fc",
-  "results": {
-    "val_bpb": null,
-    "memory_gb": 0.0
-  },
-  "decision": "crash",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": "crash"
+  "exp": 5,
+  "name": "bs16k_more_steps",
+  "commit": "ca240a3",
+  "status": "discard",
+  "val_bpb": 1.239508,
+  "peak_vram_mb": 1398.1,
+  "memory_gb": 1.4,
+  "training_seconds": 300.1,
+  "mfu_percent": 4.43,
+  "total_tokens_M": 33.5,
+  "num_steps": 2045,
+  "num_params_M": 19.7,
+  "description": "TOTAL_BATCH_SIZE=2**14 (16384) with DEVICE_BATCH_SIZE=8: 4x more optimizer steps vs baseline. val_bpb=1.239508, slightly worse than exp_004 (1.233130).",
+  "lesson": "There's an optimal batch size. 2**15=32768 is better than 2**14=16384. The sweet spot is at 32K tokens per step. Too small batches hurt too."
 }

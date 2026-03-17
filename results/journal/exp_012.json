@@ -1,19 +1,16 @@
 {
-  "id": 12,
-  "description": "WARMDOWN_RATIO=0.9: slightly worse than 0.7",
-  "timestamp": "2026-03-11T18:53:42+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "eef5cdb",
-  "results": {
-    "val_bpb": 1.16265,
-    "memory_gb": 11.3,
-    "mfu_percent": 15.19,
-    "num_steps": 630,
-    "num_params_M": 50.3
-  },
-  "decision": "discard",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 12,
+  "name": "weight_decay_0.0",
+  "commit": "e30e83e",
+  "status": "discard",
+  "val_bpb": 1.230894,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.2,
+  "mfu_percent": 4.57,
+  "total_tokens_M": 34.7,
+  "num_steps": 1060,
+  "num_params_M": 19.7,
+  "description": "WEIGHT_DECAY=0.0: no weight decay. val_bpb=1.230894 worse than 0.05 (1.229808). Sweet spot is 0.05.",
+  "lesson": "WEIGHT_DECAY=0.05 is the sweet spot. Some regularization is needed (0.0 is too little, 0.2 is too much)."
 }

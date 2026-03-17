@@ -1,19 +1,16 @@
 {
-  "id": 1,
-  "description": "TOTAL_BATCH=2^18 batch=128 grad_accum=1: 169 steps",
-  "timestamp": "2026-03-11T17:39:25+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "68947e0",
-  "results": {
-    "val_bpb": 1.239976,
-    "memory_gb": 43.8,
-    "mfu_percent": 15.57,
-    "num_steps": 169,
-    "num_params_M": 50.3
-  },
-  "decision": "keep",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 1,
+  "name": "depth8_bs32",
+  "commit": "ac9e136",
+  "status": "discard",
+  "val_bpb": 1.485397,
+  "peak_vram_mb": 16978.1,
+  "memory_gb": 16.6,
+  "training_seconds": 301.2,
+  "mfu_percent": 5.54,
+  "total_tokens_M": 8.2,
+  "num_steps": 125,
+  "num_params_M": 94.4,
+  "description": "Increased DEPTH=8 and DEVICE_BATCH_SIZE=32. Model 4.8x larger but only 4.4x slower per step. Token throughput collapsed from 35.9M to 8.2M. val_bpb WORSE: 1.485 vs 1.305 baseline. The GB10 is in a regime where more tokens > bigger model for 5-min budget.",
+  "lesson": "On GB10 at 5-min budget, token throughput is critical. Bigger model = fewer tokens = worse val_bpb. Keep model small (DEPTH=4). Focus on hyperparameter tuning to get better quality per token."
 }

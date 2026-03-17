@@ -1,19 +1,16 @@
 {
-  "id": 9,
-  "description": "WARMDOWN_RATIO=0.25: slightly worse than 0.5",
-  "timestamp": "2026-03-11T18:31:23+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "23fe900",
-  "results": {
-    "val_bpb": 1.170112,
-    "memory_gb": 11.3,
-    "mfu_percent": 15.18,
-    "num_steps": 629,
-    "num_params_M": 50.3
-  },
-  "decision": "discard",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 9,
+  "name": "adam_beta1_0.9",
+  "commit": "03282b7",
+  "status": "discard",
+  "val_bpb": 1.234426,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.1,
+  "mfu_percent": 4.58,
+  "total_tokens_M": 34.8,
+  "num_steps": 1061,
+  "num_params_M": 19.7,
+  "description": "ADAM_BETAS=(0.9,0.95): higher beta1 for more stable momentum. val_bpb=1.234426 worse than exp_008 1.231562.",
+  "lesson": "ADAM_BETAS=(0.8, 0.95) is better than (0.9, 0.95). Lower beta1 reacts faster to gradient changes."
 }

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Run a single autoresearch training with system monitoring.
 # Usage: ./run_with_monitor.sh [run_label]
 #

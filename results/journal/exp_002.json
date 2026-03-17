@@ -1,19 +1,15 @@
 {
-  "id": 2,
-  "description": "TOTAL_BATCH=2^17 batch=64 grad_accum=1: 329 steps",
-  "timestamp": "2026-03-11T17:47:02+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "498c438",
-  "results": {
-    "val_bpb": 1.185598,
-    "memory_gb": 22.1,
-    "mfu_percent": 15.63,
-    "num_steps": 329,
-    "num_params_M": 50.3
-  },
-  "decision": "keep",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 2,
+  "name": "warmdown_0.25",
+  "commit": "d259945",
+  "status": "discard",
+  "val_bpb": 1.314421,
+  "peak_vram_mb": 2662.5,
+  "memory_gb": 2.6,
+  "training_seconds": 300.1,
+  "mfu_percent": 4.67,
+  "total_tokens_M": 35.8,
+  "num_steps": 546,
+  "description": "Reduced WARMDOWN_RATIO from 0.5 to 0.25. Same model as baseline. val_bpb WORSE: 1.314 vs 1.305. The long cooldown is important for generalization — the final 50% of training at decaying LR is doing useful work.",
+  "lesson": "WARMDOWN_RATIO=0.5 is good. The aggressive LR decay helps the model converge. Don't reduce warmdown."
 }

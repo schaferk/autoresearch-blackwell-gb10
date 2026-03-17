@@ -1,19 +1,16 @@
 {
-  "id": 4,
-  "description": "TOTAL_BATCH=2^15 batch=16: 1175 steps - too noisy",
-  "timestamp": "2026-03-11T18:01:18+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "d324222",
-  "results": {
-    "val_bpb": 1.167819,
-    "memory_gb": 5.9,
-    "mfu_percent": 14.27,
-    "num_steps": 1175,
-    "num_params_M": 50.3
-  },
-  "decision": "discard",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 4,
+  "name": "bs32k_more_steps",
+  "commit": "ffb4a1a",
+  "status": "keep",
+  "val_bpb": 1.233130,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.1,
+  "mfu_percent": 4.58,
+  "total_tokens_M": 34.8,
+  "num_steps": 1063,
+  "num_params_M": 19.7,
+  "description": "TOTAL_BATCH_SIZE=2**15 (32768): halved batch size doubles optimizer steps. val_bpb improved massively from 1.305564 to 1.233130 - a huge win!",
+  "lesson": "More optimizer steps per token budget is extremely beneficial. Smaller batch = more gradient updates = much better generalization in fixed-time budget. Try even smaller batch next."
 }

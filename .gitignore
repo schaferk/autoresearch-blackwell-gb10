@@ -3,6 +3,9 @@ results/logs/
 results/metrics/
 results/agent/
 
+# Experiment results — not tracked per program.md
+results.tsv
+
 # Python
 __pycache__/
 *.pyc

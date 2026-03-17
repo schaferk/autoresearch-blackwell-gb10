@@ -74,74 +74,9 @@ echo ""
 # all output paths to point at our results directory structure.
 RESULTS_TSV="$ANGLE_DIR/results.tsv"
 JOURNAL_DIR="$RESULTS_DIR/journal"
+AUTORESEARCH_BRANCH=$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD)
 
-CLAUDE_PROMPT="Read program.md for the experiment loop logic. The setup is already done:
-- Branch: autoresearch/blackwell-mar11 (you're on it)
-- Data: prepared in ~/.cache/autoresearch/
-- Previous experiments: already recorded in $RESULTS_TSV (read it to see what's been tried)
-- NOTE: HEAD may be a crashed/discarded experiment. Check git log and results.tsv. If the last entry is a crash or discard, git reset --hard to the last 'keep' commit before starting new experiments.
-
-Then run the experiment loop.
-
-## GB10 Blackwell Context
-- NVIDIA DGX Spark with GB10 GPU (sm_121, 128GB VRAM)
-- FA3 replaced with PyTorch SDPA (already done in train.py)
-- FLOPS constant: 213 TFLOPS (GB10 measured, not H100)
-- GB10 is ~10x slower than H100: baseline gets ~93 steps in 5min
-- Key insight: we are STEP-LIMITED, not VRAM-limited (44GB of 128GB used)
-- Explore: batch sizes, learning rate schedules, architecture changes, larger models
-
-## CRITICAL: Output Paths (OVERRIDE program.md defaults)
-
-All output MUST go to the results directory, NOT the repo directory.
-
-### Training logs
-Redirect every training run to the logs directory:
-  uv run train.py > $LOGS_DIR/<experiment_name>.log 2>&1
-  grep '^val_bpb:\|^peak_vram_mb:' $LOGS_DIR/<experiment_name>.log
-
-Use descriptive names like: exp01_halve_batch.log, exp02_quarter_batch.log, etc.
-
-### results.tsv
-Write ALL experiment results (keep, discard, AND crash) to:
-  $RESULTS_TSV
-
-This file already has a header and baseline. Append one line per experiment.
-Format: commit<TAB>val_bpb<TAB>memory_gb<TAB>status<TAB>description
-Use 7-char commit hash for keeps, '-------' for discards/crashes.
-
-### Experiment journal
-After EACH experiment, write a JSON file to:
-  $JOURNAL_DIR/exp_NNN.json
-
-where NNN is the experiment number (001, 002, etc). exp_000.json (baseline) already exists.
-
-JSON format:
-{
-  \"id\": 1,
-  \"description\": \"short description of what was tried\",
-  \"timestamp\": \"YYYY-MM-DDTHH:MM:SS+00:00\",
-  \"hypothesis\": \"why you think this will improve val_bpb\",
-  \"config_changes\": [{\"param\": \"TOTAL_BATCH_SIZE\", \"old\": \"2**19\", \"new\": \"2**18\"}],
-  \"commit\": \"abc1234 or null if discarded\",
-  \"results\": {\"val_bpb\": 1.234, \"memory_gb\": 44.0, \"mfu_percent\": 16.0, \"num_steps\": 93, \"num_params_M\": 50.3},
-  \"decision\": \"keep|discard|crash\",
-  \"decision_reasoning\": \"why you kept or discarded this experiment\",
-  \"agent_notes\": [\"any observations worth recording\"],
-  \"error\": null
-}
-
-You can write these with a simple python one-liner or bash heredoc.
-
-### System metrics
-The system monitor is already running externally. You do NOT need to manage it.
-
-## IMPORTANT REMINDERS
-- NEVER STOP: Run experiments until interrupted. Do not ask to continue.
-- Write results.tsv AND journal entries AFTER EVERY experiment, not just keeps.
-- Use descriptive log filenames, not 'run.log'.
-
-Start the loop now. Do not ask for confirmation."
+CLAUDE_PROMPT="Setup is already done (branch: $AUTORESEARCH_BRANCH, data prepared). Read program.md for the experiment loop logic, then run experiments indefinitely without stopping or asking for confirmation. Log all training runs to $LOGS_DIR/<descriptive_name>.log, record all results (keep/discard/crash) to $RESULTS_TSV, and write a journal entry to $JOURNAL_DIR/exp_NNN.json after each experiment. Run the baseline first: uv run train.py > $LOGS_DIR/exp000_baseline.log 2>&1"
 
 # Record start
 START_EPOCH=$(date +%s)
@@ -157,10 +92,10 @@ unset CLAUDECODE 2>/dev/null || true
 timeout "$TIMEOUT_SECONDS" claude --dangerously-skip-permissions \
     -p "$CLAUDE_PROMPT" \
     --allowedTools "Bash,Read,Edit,Write,Glob,Grep" \
-    --output-format json \
+    --output-format text \
     --no-session-persistence \
     --model sonnet \
-    > "$AGENT_DIR/agent_output_${SESSION_TS}.json" 2>"$AGENT_DIR/agent_${SESSION_TS}.err" || true
+    2>"$AGENT_DIR/agent_${SESSION_TS}.err" || true
 
 EXIT_CODE=$?
 END_EPOCH=$(date +%s)

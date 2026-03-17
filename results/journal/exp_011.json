@@ -1,19 +1,16 @@
 {
-  "id": 11,
-  "description": "WARMDOWN_RATIO=0.7: new best! longer annealing helps",
-  "timestamp": "2026-03-11T18:46:58+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "3cafe91",
-  "results": {
-    "val_bpb": 1.161553,
-    "memory_gb": 11.3,
-    "mfu_percent": 15.22,
-    "num_steps": 631,
-    "num_params_M": 50.3
-  },
-  "decision": "keep",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 11,
+  "name": "weight_decay_0.05",
+  "commit": "ccda7ca",
+  "status": "keep",
+  "val_bpb": 1.229808,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.3,
+  "mfu_percent": 4.57,
+  "total_tokens_M": 34.7,
+  "num_steps": 1060,
+  "num_params_M": 19.7,
+  "description": "WEIGHT_DECAY=0.05 on top of exp_010 stack. val_bpb=1.229808 very slightly better than 1.230003.",
+  "lesson": "Less weight decay continues to help marginally. Try 0.0 next to see if trend continues."
 }

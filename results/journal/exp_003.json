@@ -1,19 +1,16 @@
 {
-  "id": 3,
-  "description": "TOTAL_BATCH=2^16 batch=32 grad_accum=1: 628 steps",
-  "timestamp": "2026-03-11T17:54:14+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "8c000a9",
-  "results": {
-    "val_bpb": 1.164009,
-    "memory_gb": 11.3,
-    "mfu_percent": 15.13,
-    "num_steps": 628,
-    "num_params_M": 50.3
-  },
-  "decision": "keep",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 3,
+  "name": "matrix_lr05",
+  "commit": "b793f3e",
+  "status": "discard",
+  "val_bpb": 1.308730,
+  "peak_vram_mb": 2662.5,
+  "memory_gb": 2.6,
+  "training_seconds": 300.0,
+  "mfu_percent": 4.67,
+  "total_tokens_M": 35.8,
+  "num_steps": 546,
+  "num_params_M": 19.7,
+  "description": "Increased MATRIX_LR from 0.04 to 0.05. val_bpb slightly worse: 1.308730 vs 1.305564 baseline. Marginal degradation — the default Muon LR of 0.04 appears well-tuned.",
+  "lesson": "MATRIX_LR=0.04 is optimal or near-optimal. Don't push Muon LR higher."
 }

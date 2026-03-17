@@ -1,19 +1,16 @@
 {
-  "id": 8,
-  "description": "depth=10 dim=640: 354 steps - too few vs depth=8",
-  "timestamp": "2026-03-11T18:24:00+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "a992ba4",
-  "results": {
-    "val_bpb": 1.208302,
-    "memory_gb": 17.1,
-    "mfu_percent": 15.08,
-    "num_steps": 354,
-    "num_params_M": 85.9
-  },
-  "decision": "discard",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 8,
+  "name": "final_lr_frac_0.1",
+  "commit": "d5644ab",
+  "status": "keep",
+  "val_bpb": 1.231562,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.1,
+  "mfu_percent": 4.58,
+  "total_tokens_M": 34.8,
+  "num_steps": 1062,
+  "num_params_M": 19.7,
+  "description": "FINAL_LR_FRAC=0.1: keep 10% of LR at end of warmdown. val_bpb=1.231562 slightly better than 1.233130.",
+  "lesson": "Keeping 10% of LR at end of training slightly helps. The model benefits from not decaying fully to zero."
 }

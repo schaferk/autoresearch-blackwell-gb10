@@ -1,16 +1,16 @@
 {
-  "id": 6,
-  "description": "dim=640 n_head=5: same Triton PTX sm_121a issue",
-  "timestamp": "2026-03-11T18:05:28+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "8cef7d6",
-  "results": {
-    "val_bpb": null,
-    "memory_gb": 0.0
-  },
-  "decision": "crash",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": "crash"
+  "exp": 6,
+  "name": "embedding_lr_0.3",
+  "commit": "c5d7156",
+  "status": "discard",
+  "val_bpb": 1.234525,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.0,
+  "mfu_percent": 4.57,
+  "total_tokens_M": 34.7,
+  "num_steps": 1060,
+  "num_params_M": 19.7,
+  "description": "EMBEDDING_LR=0.3 on top of exp_004 (32K batch). val_bpb=1.234525 slightly worse than 1.233130.",
+  "lesson": "EMBEDDING_LR=0.6 is better than 0.3 on this model size. Higher embedding LR seems to work well with the dmodel scaling."
 }

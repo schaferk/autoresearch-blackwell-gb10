@@ -1,19 +1,16 @@
 {
-  "id": 7,
-  "description": "depth=12 with system ptxas: 251 steps - too few",
-  "timestamp": "2026-03-11T18:15:43+00:00",
-  "hypothesis": null,
-  "config_changes": [],
-  "commit": "47086c0",
-  "results": {
-    "val_bpb": 1.249277,
-    "memory_gb": 24.3,
-    "mfu_percent": 16.97,
-    "num_steps": 251,
-    "num_params_M": 135.3
-  },
-  "decision": "discard",
-  "decision_reasoning": "from results.tsv",
-  "agent_notes": [],
-  "error": null
+  "exp": 7,
+  "name": "warmup_ratio_0.05",
+  "commit": "da28f1b",
+  "status": "discard",
+  "val_bpb": 1.233256,
+  "peak_vram_mb": 2605.5,
+  "memory_gb": 2.5,
+  "training_seconds": 300.2,
+  "mfu_percent": 4.57,
+  "total_tokens_M": 34.8,
+  "num_steps": 1061,
+  "num_params_M": 19.7,
+  "description": "WARMUP_RATIO=0.05 on 32K batch baseline. val_bpb=1.233256 vs 1.233130 - essentially identical, no benefit.",
+  "lesson": "Warmup doesn't help with the short training regime. The model learns well from step 0."
 }
