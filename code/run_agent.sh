@@ -58,7 +58,24 @@ echo ""
 
 cd "$REPO_DIR"
 claude --dangerously-skip-permissions \
-    -p "Setup is already done (branch: $BRANCH, data prepared). Read program.md for the experiment loop logic, then run experiments indefinitely without stopping or asking for confirmation. Log all training runs to $LOGS_DIR/<descriptive_name>.log, record all results (keep/discard/crash) to $RESULTS_TSV, and write a journal entry to $JOURNAL_DIR/exp_NNN.json after each experiment. Run the baseline first: uv run train.py > $LOGS_DIR/exp000_baseline.log 2>&1" \
+    -p "Setup is already done (branch: $BRANCH, data prepared). Read program.md for the experiment loop logic, then run experiments indefinitely without stopping or asking for confirmation. Log all training runs to $LOGS_DIR/<descriptive_name>.log, record all results (keep/discard/crash) to $RESULTS_TSV, and write a journal entry to $JOURNAL_DIR/exp_NNN.json after each experiment. Run the baseline first: uv run train.py > $LOGS_DIR/exp000_baseline.log 2>&1
+
+Journal entry format (write as JSON to $JOURNAL_DIR/exp_NNN.json):
+{
+  \"id\": 1,
+  \"description\": \"short description of what was tried\",
+  \"timestamp\": \"YYYY-MM-DDTHH:MM:SS+00:00\",
+  \"hypothesis\": \"why you think this will improve val_bpb\",
+  \"config_changes\": [{\"param\": \"TOTAL_BATCH_SIZE\", \"old\": \"2**19\", \"new\": \"2**18\"}],
+  \"commit\": \"abc1234 or null if discarded\",
+  \"results\": {\"val_bpb\": 1.234, \"memory_gb\": 2.5, \"mfu_percent\": 5.4, \"num_steps\": 1069, \"num_params_M\": 19.7},
+  \"decision\": \"keep|discard|crash\",
+  \"decision_reasoning\": \"why you kept or discarded this experiment\",
+  \"agent_notes\": [\"any observations worth recording\"],
+  \"error\": null
+}
+
+IMPORTANT: Write results.tsv AND journal entries AFTER EVERY experiment. NEVER STOP." \
     --allowedTools "Bash,Read,Edit,Write,Glob,Grep" \
     --output-format text \
     --no-session-persistence \

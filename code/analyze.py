@@ -381,6 +381,37 @@ def generate_summary_table(results, output_path):
     print(f"  Saved {output_path}")
 
 
+def _exp_field(e, *keys, default=None):
+    """Get first matching key from experiment dict (handles format variations)."""
+    for k in keys:
+        if k in e and e[k] is not None:
+            return e[k]
+    return default
+
+
+def _exp_bpb(e):
+    """Extract val_bpb handling both nested (results.val_bpb) and flat formats."""
+    nested = (e.get("results") or {}).get("val_bpb")
+    if nested:
+        return nested
+    flat = e.get("val_bpb", 0)
+    return flat if flat else 0
+
+
+def _exp_results(e):
+    """Return results dict handling both nested and flat formats."""
+    nested = e.get("results")
+    if nested and isinstance(nested, dict) and nested.get("val_bpb"):
+        return nested
+    # flat format: promote top-level fields into a results-like dict
+    return {
+        "val_bpb": e.get("val_bpb"),
+        "memory_gb": e.get("memory_gb"),
+        "mfu_percent": e.get("mfu_percent"),
+        "num_steps": e.get("num_steps"),
+    }
+
+
 def generate_journal_report(journal_dir, output_path):
     """Generate a rich markdown report from experiment journal JSON files."""
     from experiment_journal import ExperimentJournal
@@ -389,23 +420,26 @@ def generate_journal_report(journal_dir, output_path):
     if not exps:
         return
 
+    def decision_of(e):
+        return _exp_field(e, "decision", "status", default="?")
+
     lines = [
         "# GB10 Blackwell Autoresearch: Agent Journal",
         "",
         f"**Experiments:** {len(exps)} | "
-        f"**Kept:** {sum(1 for e in exps if e.get('decision')=='keep')} | "
-        f"**Discarded:** {sum(1 for e in exps if e.get('decision')=='discard')} | "
-        f"**Crashed:** {sum(1 for e in exps if e.get('decision')=='crash')}",
+        f"**Kept:** {sum(1 for e in exps if decision_of(e)=='keep')} | "
+        f"**Discarded:** {sum(1 for e in exps if decision_of(e)=='discard')} | "
+        f"**Crashed:** {sum(1 for e in exps if decision_of(e)=='crash')}",
         "",
     ]
 
     best_bpb = float("inf")
     for e in exps:
-        bpb = (e.get("results") or {}).get("val_bpb", 0) or 0
-        exp_id = e.get("id", "?")
-        desc = e.get("description", "")
-        decision = e.get("decision", "?")
-        reasoning = e.get("decision_reasoning", "")
+        bpb = _exp_bpb(e)
+        exp_id = _exp_field(e, "id", "exp", default="?")
+        desc = _exp_field(e, "description", "name", default="")
+        decision = decision_of(e)
+        reasoning = _exp_field(e, "decision_reasoning", "lesson", default="")
         hyp = e.get("hypothesis", "")
 
         if bpb > 0 and bpb < best_bpb:
@@ -436,8 +470,8 @@ def generate_journal_report(journal_dir, output_path):
             lines.append("")
 
         # Results
-        results = e.get("results", {})
-        if results:
+        results = _exp_results(e)
+        if results and any(results.values()):
             bpb_str = f"{results.get('val_bpb', 0):.6f}" if results.get("val_bpb") else "N/A"
             mem_str = f"{results.get('memory_gb', 0):.1f} GB" if results.get("memory_gb") else "N/A"
             mfu_str = f"{results.get('mfu_percent', 0):.1f}%" if results.get("mfu_percent") else "N/A"
