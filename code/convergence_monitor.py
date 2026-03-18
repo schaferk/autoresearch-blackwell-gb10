@@ -109,7 +109,8 @@ def main():
 
         if n != last_count:
             converged, best_bpb, since = check_convergence(results, args.epsilon, args.window)
-            print(f"[{time.strftime('%H:%M:%S')}] experiments={n} best_val_bpb={best_bpb:.6f} stale_for={since}/{args.window}")
+            bpb_str = f"{best_bpb:.6f}" if best_bpb is not None else "n/a"
+            print(f"[{time.strftime('%H:%M:%S')}] experiments={n} best_val_bpb={bpb_str} stale_for={since}/{args.window}")
 
             if converged:
                 print(f"\nCONVERGED: no improvement > {args.epsilon} in last {args.window} experiments.")

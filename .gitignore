@@ -2,6 +2,8 @@
 results/logs/
 results/metrics/
 results/agent/
+results/charts/*.png
+results/journal/
 
 # Experiment results — not tracked per program.md
 results.tsv

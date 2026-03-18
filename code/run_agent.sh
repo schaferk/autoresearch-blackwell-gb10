@@ -37,6 +37,9 @@ mkdir -p "$LOGS_DIR" "$JOURNAL_DIR" "$ANGLE_DIR/results/charts"
 
 BRANCH=$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD)
 
+"$SCRIPT_DIR/thermal_guard.py" &
+THERMAL_PID=$!
+
 echo "============================================================"
 echo "  Autoresearch GB10 Agent (run_agent.sh)"
 echo "============================================================"
@@ -59,4 +62,17 @@ claude --dangerously-skip-permissions \
     --allowedTools "Bash,Read,Edit,Write,Glob,Grep" \
     --output-format text \
     --no-session-persistence \
-    --model sonnet
+    --model sonnet &
+AGENT_PID=$!
+
+"$SCRIPT_DIR/convergence_monitor.py" --results "$RESULTS_TSV" --pid "$AGENT_PID" &
+CONV_PID=$!
+
+trap 'kill $THERMAL_PID $CONV_PID 2>/dev/null' EXIT
+
+wait $AGENT_PID
+
+echo ""
+echo "Agent stopped. To analyze results:"
+echo "  cd $SCRIPT_DIR && ./analyze.py --results $RESULTS_TSV"
+echo "  ./show_best_config.py"

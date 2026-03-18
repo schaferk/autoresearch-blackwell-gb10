@@ -43,13 +43,6 @@ def git_show(repo, commit, path):
     return result.stdout
 
 
-def git_diff(repo, commit_a, commit_b, path):
-    result = subprocess.run(
-        ["git", "-C", repo, "diff", commit_a, commit_b, "--", path],
-        capture_output=True, text=True
-    )
-    return result.stdout
-
 
 def main():
     parser = argparse.ArgumentParser(description="Show best train.py config vs baseline")
@@ -87,18 +80,18 @@ def main():
         print(f"    {k['commit']}  val_bpb={k['val_bpb']:.6f}  {k['description']}")
     print()
 
-    if baseline['commit'] == best['commit']:
-        print("Baseline is the best — no improvements found yet.")
-        sys.exit(0)
-
     print("=" * 60)
-    print("  train.py diff: baseline -> best")
+    print("  Best train.py hyperparameters")
     print("=" * 60)
-    diff = git_diff(args.repo, baseline['commit'], best['commit'], "train.py")
-    if diff:
-        print(diff)
-    else:
-        print("No differences in train.py between baseline and best commit.")
+    content = git_show(args.repo, best['commit'], "train.py")
+    in_section = False
+    for line in content.splitlines():
+        if line.startswith("# Model architecture") or line.startswith("# Optimization") or line.startswith("# Model size"):
+            in_section = True
+        elif line.startswith("# ") and in_section:
+            in_section = False
+        if in_section:
+            print(line)
 
 
 if __name__ == "__main__":

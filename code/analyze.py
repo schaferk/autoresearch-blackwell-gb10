@@ -1,3 +1,7 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# dependencies = ["matplotlib", "numpy"]
+# ///
 """
 Analysis and visualization for autoresearch experiments on GB10 Blackwell.
 Generates blog-worthy charts from results.tsv and system metrics.
@@ -469,11 +473,12 @@ def generate_journal_report(journal_dir, output_path):
 
 def main():
     import argparse
+    _here = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Analyze autoresearch results")
-    parser.add_argument("--results", default="../results.tsv", help="Path to results.tsv")
-    parser.add_argument("--metrics-dir", default="../results/metrics/", help="Directory with metric JSONL files")
-    parser.add_argument("--output-dir", default="../results/charts/", help="Output directory for charts")
-    parser.add_argument("--journal-dir", default="../results/journal/", help="Experiment journal dir")
+    parser.add_argument("--results", default=str(_here / "results.tsv"), help="Path to results.tsv")
+    parser.add_argument("--metrics-dir", default=str(_here / "results/metrics/"), help="Directory with metric JSONL files")
+    parser.add_argument("--output-dir", default=str(_here / "results/charts/"), help="Output directory for charts")
+    parser.add_argument("--journal-dir", default=str(_here / "results/journal/"), help="Experiment journal dir")
     args = parser.parse_args()
 
     output_dir = args.output_dir
@@ -511,7 +516,11 @@ def main():
     else:
         print(f"  Metrics directory not found: {metrics_dir}")
 
-    print("Done!")
+    print(f"\n  SUMMARY.md : {os.path.join(output_dir, 'SUMMARY.md')}")
+    print(f"               experiment table: val_bpb, memory, status for all runs")
+    print(f"  JOURNAL.md : {os.path.join(output_dir, 'JOURNAL.md')}")
+    print(f"               agent reasoning, hypotheses, and decisions per experiment")
+    print("\nDone!")
 
 
 if __name__ == "__main__":
