@@ -1,17 +1,13 @@
 # Next Steps
 
-## Immediate (before next overnight run)
+## Immediate (next startup)
 
-### 1. Watchdog integration
-- Copy `thermal_guard.py` from `~/MDLOPS/repos/nanoGPT/` to `code/`
-- Update `run_agent.sh` to launch `thermal_guard.py` and `convergence_monitor.py` in background
-- Kill both watchdogs on agent exit (trap EXIT)
-- Pattern: same as `run_with_watchdog.sh` in nanoGPT
-
-### 2. Run overnight
-- Launch `run_agent.sh` with watchdog active
-- Target: reproduce Johnson's 22.47% improvement (baseline 1.305564 → ~1.012)
-- Current best: val_bpb=1.229808 (5.8% improvement, 13 experiments)
+### 1. Archive results and run overnight
+- Archive old results: `mv ~/MDLOPS/repos/autoresearch-blackwell-gb10/results.tsv ~/MDLOPS/repos/autoresearch-blackwell-gb10/results.tsv.run1`
+- Launch: `cd ~/MDLOPS/repos/autoresearch-blackwell-gb10/code && ./run_agent.sh`
+- Validates Fix 2 (journal format) in a real run
+- Target: push past current best (1.225181) toward Johnson's 1.134565
+- Unexplored by agent so far: MLP expansion, highway connections, RoPE tuning, Muon beta2, softcap
 
 ## On Next Startup
 
